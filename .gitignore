@@ -1,0 +1,33 @@
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Leonardo / experiment outputs
+logs/
+results/
+models/
+
+# Large model files
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Hugging Face and cache folders
+.cache/
+huggingface/
+
