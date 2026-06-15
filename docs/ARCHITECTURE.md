@@ -1,6 +1,6 @@
 # Architecture
 
-The project is organized as a small research codebase rather than a flat collection of scripts.
+The project is organized as a small research codebase.
 
 ## Top-Level Structure
 

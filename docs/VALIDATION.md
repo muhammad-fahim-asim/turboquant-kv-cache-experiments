@@ -48,17 +48,13 @@ reports/
 Expected report artifacts:
 
 ```text
-reports/PROJECT_REPORT.md
 reports/MODEL_COMPARISON.md
 reports/MULTI_MODEL_REPORT_ADDENDUM.md
 reports/TINYLLAMA_1_1B_RESULTS_SUMMARY.md
 reports/QWEN3_8B_RESULTS_SUMMARY.md
 reports/MISTRAL_7B_RESULTS_SUMMARY.md
 reports/LLAMA3_8B_RESULTS_SUMMARY.md
-reports/TINYLLAMA_1_1B_SINGLE_MODEL_REPORT.md
-reports/QWEN3_8B_SINGLE_MODEL_REPORT.md
-reports/MISTRAL_7B_SINGLE_MODEL_REPORT.md
-reports/LLAMA3_8B_SINGLE_MODEL_REPORT.md
+reports/TurboQuant-Style KV-Cache-Project-Report.pdf
 ```
 
 ## Verification Commands

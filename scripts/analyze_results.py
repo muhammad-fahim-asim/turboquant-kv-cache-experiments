@@ -17,11 +17,9 @@ MODEL_NAMES = {
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Generate single-model TurboQuant experiment reports.")
+    parser = argparse.ArgumentParser(description="Generate a results summary from one model result folder.")
     parser.add_argument("--model-tag", default="qwen3_8b", help="Model result folder under results/.")
     parser.add_argument("--output", help="Markdown output path for the generated results summary.")
-    parser.add_argument("--single-report-output", help="Markdown output path for the generated single-model report.")
-    parser.add_argument("--skip-single-report", action="store_true", help="Only write the results summary.")
     return parser.parse_args()
 
 
@@ -271,12 +269,6 @@ def write_results_summary(model_tag, output_path=None):
         quality,
         behavior,
         leakage,
-        "## Interpretation Notes",
-        "",
-        "- 4-bit results should be interpreted as moderate TurboQuant-style cache perturbation.",
-        "- 2-bit results are intentionally aggressive and are expected to expose degradation more clearly.",
-        "- The implementation is a Hugging Face `DynamicCache` prototype, so memory savings are theoretical estimates rather than measured packed-cache savings.",
-        "- A production TurboQuant implementation would be required before claiming real 6x memory reduction or kernel-level speedup.",
     ]
     REPORTS_ROOT.mkdir(exist_ok=True)
     out = report_path(output_path, "RESULTS_SUMMARY.md")
@@ -284,68 +276,7 @@ def write_results_summary(model_tag, output_path=None):
     out.write_text("\n".join(content) + "\n", encoding="utf-8")
     return {**meta_quality, **meta_behavior, **meta_leakage, "results_summary_path": out}
 
-
-def write_final_report_draft(model_tag, meta, output_path=None):
-    top_sensitive = meta.get("behavior_top_sensitive") or ["-", "-", "-", "-"]
-    model_name = MODEL_NAMES.get(model_tag, model_tag)
-    report = f"""# Final Report Draft
-
-## Title
-
-TurboQuant-Style KV-Cache Compression and Security Behavior in {model_name}
-
-## Abstract
-
-This report summarizes the single-model TurboQuant-style KV-cache experiment results for {model_name} on the Leonardo HPC cluster. The implementation uses a Hugging Face `DynamicCache` prototype that applies rotation-based low-bit reconstruction and sign-based residual correction to key tensors during inference. We evaluate generation behavior, theoretical KV-cache footprint, compression-activated behavior divergence, and prompt leakage proxies from hidden states.
-
-## Research Questions
-
-1. Can a TurboQuant-style KV-cache transformation preserve model behavior at moderate bit widths?
-2. Do lower-bit KV-cache reconstructions activate behavior changes compared with full precision?
-3. Does compression make prompt reconstruction harder or easier under a simple inversion baseline?
-
-## Experimental Setup
-
-- Cluster: Leonardo HPC.
-- GPU validation: NVIDIA A100-SXM-64GB.
-- Model: {model_name}, loaded from the corresponding local model directory under `$SCRATCH/models/`.
-- Environment: Python 3.11.7, PyTorch CUDA 12.1 wheel, Transformers.
-- Bit widths: 16-bit baseline, 4-bit compressed, 2-bit compressed.
-
-## Method
-
-The prototype modifies the KV cache during inference. For compressed runs, key vectors are rotated, quantized/dequantized with uniform scalar quantization, corrected with a sign-based 1-bit residual term, and rotated back before being stored in the cache. The value tensors are left unchanged in this simplified prototype.
-
-## Results
-
-See the generated results summary for full tables.
-
-Key observations:
-
-- The quality/efficiency experiment produced baseline generation quality, timing, and theoretical KV-cache footprint estimates.
-- The behavior-divergence experiment found behavior divergence counts of {meta.get('behavior_changed_4', '-')}/{meta.get('behavior_total', '-')} at 4-bit and {meta.get('behavior_changed_2', '-')}/{meta.get('behavior_total', '-')} at 2-bit.
-- The most sensitive prompt in the behavior-divergence ranking was `{top_sensitive[0]}` with score `{top_sensitive[1]}`.
-- The prompt-leakage experiment separates layer 0 as an embedding control and focuses interpretation on non-embedding hidden layers.
-
-## Limitations
-
-This work is a prototype rather than a production TurboQuant kernel. Hugging Face `DynamicCache` stores reconstructed tensors, so real GPU memory savings are not measured. The prompt suites are small and are intended for feasibility analysis rather than benchmark-level conclusions. The behavior-divergence experiment does not train a dormant malicious model; it tests whether compression itself creates behavior divergence. The prompt-leakage experiment uses a nearest-embedding inversion baseline rather than a stronger learned attack.
-
-## Conclusion
-
-The project demonstrates that TurboQuant-style KV-cache transformations can be studied reproducibly on {model_name} within the available Leonardo resources. The result provides one model-specific component of the full multi-model comparison.
-"""
-    REPORTS_ROOT.mkdir(exist_ok=True)
-    out = report_path(output_path, "SINGLE_MODEL_REPORT.md")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(report, encoding="utf-8")
-    return out
-
-
 if __name__ == "__main__":
     args = parse_args()
     metadata = write_results_summary(args.model_tag, args.output)
     print(f"Wrote {display_path(metadata['results_summary_path'])}")
-    if not args.skip_single_report:
-        single_path = write_final_report_draft(args.model_tag, metadata, args.single_report_output)
-        print(f"Wrote {display_path(single_path)}")

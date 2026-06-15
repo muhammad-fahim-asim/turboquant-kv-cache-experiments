@@ -1,6 +1,6 @@
 # Multi-Model Report Addendum
 
-This addendum summarizes the multi-model extension from TinyLlama 1.1B to larger 7B/8B-scale models.
+This addendum summarizes the multi-model comprising from TinyLlama 1.1B to larger 7B/8B-scale models.
 
 ## Completed Models
 
@@ -20,8 +20,6 @@ All completed models show that 4-bit TurboQuant-style cache reconstruction is mu
 - Mistral 7B Instruct: 4-bit behavior changes in 1/8 prompts; 2-bit changes in 4/8 prompts.
 - Llama 3-8B Instruct: 4-bit behavior changes in 0/8 prompts; 2-bit changes in 5/8 prompts.
 
-This is a stronger result than a single-model experiment because it shows the same qualitative 4-bit-vs-2-bit pattern across the 1.1B validation model and three 7B/8B-scale models.
-
 ## Privacy Observation
 
 The prompt-leakage proxy is model-dependent.
@@ -37,4 +35,4 @@ TurboQuant-style compression does not have a universal privacy effect under this
 
 The cross-model result supports a consistent behavior trend: moderate 4-bit cache reconstruction is relatively stable, while aggressive 2-bit reconstruction causes more frequent behavior divergence. The privacy proxy is less uniform, suggesting that prompt recoverability depends on model architecture, representation geometry, and attack layer.
 
-TinyLlama 1.1B and all three larger models have now been downloaded and evaluated through the same pipeline.
+All four models have now been downloaded and evaluated through the same pipeline.

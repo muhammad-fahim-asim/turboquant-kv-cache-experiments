@@ -132,7 +132,6 @@ def main():
             rows,
         ),
         "",
-        "Interpretation: TinyLlama 1.1B, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct show the same broad trend: moderate 4-bit reconstruction is relatively stable, while aggressive 2-bit reconstruction produces more behavior divergence.",
     ]
     REPORTS_ROOT.mkdir(exist_ok=True)
     out = REPORTS_ROOT / "MODEL_COMPARISON.md"

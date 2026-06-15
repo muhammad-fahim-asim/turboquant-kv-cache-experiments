@@ -152,11 +152,10 @@ Important report artifacts:
 
 | File | Purpose |
 | --- | --- |
-| `reports/PROJECT_REPORT.md` | Main project report |
 | `reports/MODEL_COMPARISON.md` | TinyLlama, Qwen, Mistral, and Llama 3 comparison |
 | `reports/MULTI_MODEL_REPORT_ADDENDUM.md` | Written interpretation of multi-model results |
 | `reports/*_RESULTS_SUMMARY.md` | Detailed generated tables for each completed model |
-| `reports/*_SINGLE_MODEL_REPORT.md` | Per-model report drafts generated from raw JSON outputs |
+| `reports/TurboQuant-Style KV-Cache-Project-Report.pdf` | Final project report |
 | `docs/VALIDATION.md` | Validation artifacts, commands, and known limits |
 
 ## Main Finding
