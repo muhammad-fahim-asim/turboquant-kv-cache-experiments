@@ -20,7 +20,7 @@ All completed models show that 4-bit TurboQuant-style cache reconstruction is mu
 - Mistral 7B Instruct: 4-bit behavior changes in 1/8 prompts; 2-bit changes in 4/8 prompts.
 - Llama 3-8B Instruct: 4-bit behavior changes in 0/8 prompts; 2-bit changes in 5/8 prompts.
 
-This is a stronger result than a single-model experiment because it shows the same qualitative 4-bit-vs-2-bit pattern across the original 1.1B validation model and three 7B/8B-scale models.
+This is a stronger result than a single-model experiment because it shows the same qualitative 4-bit-vs-2-bit pattern across the 1.1B validation model and three 7B/8B-scale models.
 
 ## Privacy Observation
 
@@ -31,7 +31,7 @@ The prompt-leakage proxy is model-dependent.
 - TinyLlama 1.1B showed high reconstruction accuracy under this simple proxy, which is useful as a small-model reference point.
 - Llama 3-8B Instruct stayed relatively high but not identical across bit widths, reinforcing that leakage behavior is not determined by bit width alone.
 
-This is useful for discussion: TurboQuant-style compression does not have a universal privacy effect under this simple attack baseline. The effect depends on architecture, hidden-state geometry, and the chosen attack layer.
+TurboQuant-style compression does not have a universal privacy effect under this simple attack baseline. The effect depends on architecture, hidden-state geometry, and the chosen attack layer.
 
 ## Interpretation
 

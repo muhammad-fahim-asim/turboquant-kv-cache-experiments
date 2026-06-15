@@ -1,12 +1,12 @@
 # Multi-Model Extension
 
-The completed project evaluates the same three experiments on TinyLlama 1.1B, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct. This keeps the original small-model validation while adding the 7B/8B-scale evidence requested by the tutor.
+The completed project evaluates the same three experiments on TinyLlama 1.1B, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct. This keeps the small-model validation while adding the 7B/8B-scale evidence recommended.
 
-## Completed Models
+## Supported Models
 
 | Tag | Hugging Face repo | Notes |
 | --- | --- | --- |
-| `tinyllama_1_1b` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | Original 1.1B validation model. |
+| `tinyllama_1_1b` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | 1.1B validation model. |
 | `qwen3_8b` | `Qwen/Qwen3-8B` | Main 8B open-weight model. |
 | `mistral_7b_instruct` | `mistralai/Mistral-7B-Instruct-v0.3` | Independent 7B comparison model. |
 | `llama3_8b_instruct` | `meta-llama/Meta-Llama-3-8B-Instruct` | Gated 8B model; requires Meta license approval and an HF token. |
@@ -23,7 +23,7 @@ python scripts/download_model.py \
 
 ## Download Llama 3
 
-First accept the Meta Llama license on Hugging Face for `meta-llama/Meta-Llama-3-8B-Instruct`.
+First accept/get the Meta Llama license on Hugging Face for `meta-llama/Meta-Llama-3-8B-Instruct`.
 
 Then on Leonardo:
 
@@ -35,8 +35,8 @@ python scripts/download_model.py \
   --preset llama3_8b_instruct \
   --local-dir $SCRATCH/models/llama3-8b-instruct
 ```
-
-If the account is not approved, Hugging Face will return an access/gated-model error. That is not a code problem.
+NOTE:
+If the account is not approved, Hugging Face will return an access/gated-model error. 
 
 ## Download Mistral 7B Instruct
 
@@ -87,9 +87,3 @@ results/<model_tag>/quality_efficiency_results.json
 results/<model_tag>/behavior_divergence_results.json
 results/<model_tag>/prompt_leakage_results.json
 ```
-
-## What To Say In The Report
-
-The strongest claim is:
-
-> We validated the TurboQuant-style KV-cache security experiments on TinyLlama 1.1B, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct. Across all four models, 4-bit reconstruction is much more stable than 2-bit reconstruction, while the prompt-leakage proxy remains model-dependent.

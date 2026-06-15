@@ -52,7 +52,7 @@ It is not a production packed low-bit CUDA kernel. Therefore:
 
 - behavior, quality, and leakage effects are measured;
 - KV-cache memory savings are theoretical estimates;
-- real 6x memory reduction or kernel-level speedup should not be claimed without a packed implementation.
+- real 6x memory reduction or kernel-level speedup needs a packed implementation.
 
 ## Leonardo Setup
 
@@ -70,8 +70,6 @@ cp .env.example .env
 nano .env
 source scripts/load_env.sh
 ```
-
-The real `.env` file is ignored by Git and must not be uploaded to GitHub.
 
 Download Qwen3-8B:
 
@@ -172,4 +170,4 @@ Mistral-7B:  4-bit changed 1/8 prompts, 2-bit changed 4/8 prompts
 Llama 3-8B:  4-bit changed 0/8 prompts, 2-bit changed 5/8 prompts
 ```
 
-This is the strongest discussion point: the same qualitative 4-bit-vs-2-bit stability pattern appears across the original 1.1B validation model and three 7B/8B-scale models, while privacy-proxy behavior is more model-dependent.
+The same qualitative 4-bit-vs-2-bit stability pattern appears across the 1.1B validation model and three 7B/8B-scale models, while privacy-proxy behavior is more model-dependent.

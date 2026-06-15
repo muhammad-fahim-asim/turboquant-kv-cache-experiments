@@ -80,11 +80,3 @@ To inspect Slurm completion:
 ```bash
 sacct -j <jobid> --format=JobID,JobName,State,Elapsed,ExitCode
 ```
-
-## Known Scope Limits
-
-- The implementation is a Hugging Face `DynamicCache` prototype, not a packed low-bit CUDA kernel.
-- KV-cache memory savings are theoretical estimates in this prototype.
-- The prompt suites are small feasibility suites rather than full public benchmarks.
-- The behavior-divergence experiment measures compression-triggered output changes; it does not train a dormant backdoor model.
-- The prompt-leakage experiment uses a nearest-embedding inversion proxy; stronger learned attacks remain future work.

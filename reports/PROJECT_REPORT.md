@@ -68,7 +68,7 @@ results/<model_tag>/
 
 ## Interpretation
 
-Across TinyLlama 1.1B and all three 7B/8B-scale models, 4-bit cache reconstruction is substantially more behaviorally stable than 2-bit reconstruction. TinyLlama remains part of the comparison as the original small-model validation point, while the larger models address the requested 4B-8B scale.
+Across TinyLlama 1.1B and all three 7B/8B-scale models, 4-bit cache reconstruction is substantially more behaviorally stable than 2-bit reconstruction. TinyLlama remains part of the comparison as the small-model validation point, while the larger models address the recmmended 4B-8B scale.
 
 The 2-bit setting is intentionally aggressive and produces stronger behavior divergence:
 

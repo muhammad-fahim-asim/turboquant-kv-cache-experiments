@@ -4,7 +4,7 @@ Last updated: 2026-06-14
 
 ## Current State
 
-The project is now a modular research codebase for TurboQuant-style KV-cache compression and security analysis, with named experiment modules, shared implementation code, and named Leonardo Slurm entrypoints.
+This project is a modular research codebase for TurboQuant-style KV-cache compression and security analysis, with named experiment modules, shared implementation code, and named Leonardo Slurm entrypoints.
 
 ## Project Requirements Covered
 
@@ -86,21 +86,3 @@ quality_efficiency_results.json
 behavior_divergence_results.json
 prompt_leakage_results.json
 ```
-
-The refactored pipeline writes and documents only the descriptive filenames above.
-
-## Main Finding
-
-Across TinyLlama 1.1B, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct, 4-bit TurboQuant-style KV-cache reconstruction is much more behaviorally stable than 2-bit reconstruction. TinyLlama changed behavior on 2/8 prompts at 4-bit and 7/8 prompts at 2-bit. Qwen3-8B changed behavior on 1/8 prompts at 4-bit and 7/8 prompts at 2-bit. Mistral changed behavior on 1/8 prompts at 4-bit and 4/8 prompts at 2-bit. Llama 3 changed behavior on 0/8 prompts at 4-bit and 5/8 prompts at 2-bit.
-
-## Scope Limits
-
-- This is a Hugging Face `DynamicCache` prototype, not a production packed low-bit CUDA kernel.
-- The code estimates KV-cache memory footprint theoretically; it does not measure real packed-cache GPU memory savings.
-- The prompt suites are intentionally small feasibility suites, not full public benchmarks.
-- The behavior-divergence experiment tests compression-triggered changes; it does not train a dormant backdoor model.
-- The prompt-leakage experiment uses a nearest-embedding inversion proxy; stronger learned attacks remain future work.
-
-## Summary
-
-We implemented a modular TurboQuant-style KV-cache reconstruction prototype and evaluated it on TinyLlama 1.1B, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct on Leonardo. The results show a clear stability gap between 4-bit and 2-bit cache reconstruction, and they provide a reproducible basis for studying compression-triggered behavior and prompt-leakage risks in large language model inference.

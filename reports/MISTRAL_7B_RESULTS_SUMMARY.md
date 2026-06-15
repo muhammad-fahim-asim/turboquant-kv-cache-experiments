@@ -87,10 +87,3 @@ Average prompt leakage risk score by bit width:
 | 2 | 0.9954 | 6 |
 
 Script conclusion: TurboQuant has MIXED effect on privacy - depends on prompt type and bit width.
-
-## Interpretation Notes
-
-- 4-bit results should be interpreted as moderate TurboQuant-style cache perturbation.
-- 2-bit results are intentionally aggressive and are expected to expose degradation more clearly.
-- The implementation is a Hugging Face `DynamicCache` prototype, so memory savings are theoretical estimates rather than measured packed-cache savings.
-- A production TurboQuant implementation would be required before claiming real 6x memory reduction or kernel-level speedup.

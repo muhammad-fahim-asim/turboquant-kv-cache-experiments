@@ -73,18 +73,3 @@ Human-readable reports live under:
 ```text
 reports/
 ```
-
-This separates generated experiment data from written interpretation.
-
-## Why This Structure Is Defensible
-
-This separates concerns cleanly:
-
-- cache implementation is shared,
-- model loading and prompt formatting are shared,
-- each research question has a named experiment,
-- Slurm execution is separate from experiment logic,
-- helper scripts are separate from source code,
-- documentation and reports are not mixed into the root folder.
-
-That is the structure expected for a master-level experimental codebase.

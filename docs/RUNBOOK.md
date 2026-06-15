@@ -1,6 +1,6 @@
 # Leonardo Runbook
 
-This is the shortest reproducible path for running the project on Leonardo.
+This is the reproducible path for running the project on Leonardo.
 
 ## 1. Connect
 
@@ -29,7 +29,7 @@ nano .env
 Put the Hugging Face token there only if you need gated models:
 
 ```bash
-HF_TOKEN=PASTE_YOUR_PRIVATE_TOKEN_HERE
+HF_TOKEN=PASTE_YOUR_PRIVATE_TOKEN_HERE  # or in .env
 ```
 
 Load it when needed:
@@ -81,7 +81,7 @@ prompt_leakage_results.json
 
 ## 8. Gated Llama 3 Access
 
-Llama 3 is already integrated in the project, but downloading it on a new account requires Hugging Face gated-model approval.
+Hugging Face gated-model approval for Llama 3.
 
 ```bash
 source scripts/load_env.sh
