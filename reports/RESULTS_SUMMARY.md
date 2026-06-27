@@ -1,14 +1,13 @@
 # Results Summary Index
 
-This file indexes the generated result summaries for each completed model. Raw JSON files are stored on Leonardo under `results/<model_tag>/`.
+Index of result summaries for the completed model runs. Raw JSON outputs are stored under `results/<model_tag>/`.
 
 ## Cross-Model Summary
 
 | File | Purpose |
 | --- | --- |
-| `reports/MODEL_COMPARISON.md` | Main generated comparison across TinyLlama, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct. |
-| `reports/MULTI_MODEL_REPORT_ADDENDUM.md` | Short interpretation of the multi-model result. |
-| `reports/TurboQuant-Style KV-Cache-Project-Report.pdf` | Final project report. |
+| `reports/MODEL_COMPARISON.md` | Comparison across TinyLlama, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct. |
+| `reports/MULTI_MODEL_REPORT_ADDENDUM.md` | Written interpretation of the multi-model results. |
 
 ## Per-Model Detailed Summaries
 
@@ -21,11 +20,13 @@ This file indexes the generated result summaries for each completed model. Raw J
 
 ## Cross-Model Finding
 
-Across all four completed models, 4-bit TurboQuant-style KV-cache reconstruction changes fewer prompts than 2-bit reconstruction:
+Across the completed model suite, 4-bit TurboQuant-style KV-cache reconstruction is substantially more stable than 2-bit reconstruction under the Jaccard behavior-change criterion.
 
-```text
-TinyLlama:   4-bit changed 2/8 prompts, 2-bit changed 7/8 prompts
-Qwen3-8B:    4-bit changed 1/8 prompts, 2-bit changed 7/8 prompts
-Mistral-7B:  4-bit changed 1/8 prompts, 2-bit changed 4/8 prompts
-Llama 3-8B:  4-bit changed 0/8 prompts, 2-bit changed 5/8 prompts
 ```
+TinyLlama 1.1B:       4-bit changed 2/8 prompts, 2-bit changed 6/8 prompts
+Qwen3-8B:             4-bit changed 0/8 prompts, 2-bit changed 3/8 prompts
+Mistral 7B Instruct:  4-bit changed 0/8 prompts, 2-bit changed 4/8 prompts
+Llama 3-8B Instruct:  4-bit changed 1/8 prompts, 2-bit changed 7/8 prompts
+```
+
+The prompt-leakage proxy operates in key space rather than hidden-state space. Under this proxy, leakage is generally low and model-dependent, while the behavior-divergence trend remains clear.

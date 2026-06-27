@@ -20,42 +20,66 @@ class TurboQuantCache(DynamicCache):
         self.rot_mat = nn.init.orthogonal_(torch.empty(head_dim, head_dim))
         self.reconstruction_errors = []
         self.stored_keys = {}
+        self.stored_compressed_keys = {}
         self.raw_keys = []
         self.compressed_keys = []
 
+    def set_rotation(self, rot_mat):
+        self.rot_mat = rot_mat.detach().cpu().clone()
+        return self
+
+    def fork_empty(self, store_keys=None, store_vectors=None):
+        cache = TurboQuantCache(
+            head_dim=self.head_dim,
+            bits=self.bits,
+            store_keys=self.store_keys if store_keys is None else store_keys,
+            store_vectors=self.store_vectors if store_vectors is None else store_vectors,
+        )
+        return cache.set_rotation(self.rot_mat)
+
+    @staticmethod
+    def _per_head_reduce_dims(x):
+        if x.ndim >= 4:
+            return tuple(range(2, x.ndim))
+        if x.ndim >= 2:
+            return tuple(range(1, x.ndim))
+        return tuple(range(x.ndim))
+
     def _quantize_dequantize(self, x):
         num_bins = (2 ** self.bits) - 1
-        x_min = x.min()
-        x_max = x.max()
+        reduce_dims = self._per_head_reduce_dims(x)
+        x_min = x.amin(dim=reduce_dims, keepdim=True)
+        x_max = x.amax(dim=reduce_dims, keepdim=True)
         scale = (x_max - x_min) / num_bins
-        if scale == 0:
-            return x, torch.zeros_like(x)
-        quantized = torch.round((x - x_min) / scale)
-        restored = (quantized * scale) + x_min
+        safe_scale = torch.where(scale == 0, torch.ones_like(scale), scale)
+        quantized = torch.round((x - x_min) / safe_scale)
+        restored = (quantized * safe_scale) + x_min
+        restored = torch.where(scale == 0, x, restored)
         residual = x - restored
         return restored, residual
 
     def _reconstruct_key(self, k):
         if self.bits >= 16:
-            return k, None
+            return k, None, k
 
         rot_mat = self.rot_mat.to(k.device, k.dtype)
         rot_k = torch.matmul(k, rot_mat)
         restored_k, residual = self._quantize_dequantize(rot_k)
         residual_sign = torch.sign(residual)
-        residual_scale = residual.abs().mean()
-        corrected_k = restored_k + (residual_sign * residual_scale)
-        unrotated_k = torch.matmul(corrected_k, rot_mat.T)
+        reduce_dims = self._per_head_reduce_dims(residual)
+        residual_scale = residual.abs().mean(dim=reduce_dims, keepdim=True)
+        compressed_k = restored_k + (residual_sign * residual_scale)
+        unrotated_k = torch.matmul(compressed_k, rot_mat.T)
 
         raw_error = (rot_k - restored_k).norm().item()
-        corrected_error = (rot_k - corrected_k).norm().item()
+        corrected_error = (rot_k - compressed_k).norm().item()
         final_error = (k.float() - unrotated_k.float()).norm().item()
         return unrotated_k, {
             "bits": self.bits,
             "raw_error": round(raw_error, 4),
             "corrected_error": round(corrected_error, 4),
             "error": round(final_error, 4),
-        }
+        }, compressed_k
 
     def update(self, k, v, layer_idx, cache_kwargs=None):
         if self.store_keys:
@@ -63,10 +87,12 @@ class TurboQuantCache(DynamicCache):
         if self.store_vectors:
             self.raw_keys.append(k.detach().cpu().float())
 
-        reconstructed_k, error = self._reconstruct_key(k)
+        reconstructed_k, error, compressed_k = self._reconstruct_key(k)
 
+        if self.store_keys:
+            self.stored_compressed_keys[layer_idx] = compressed_k.detach().cpu().float()
         if self.store_vectors:
-            self.compressed_keys.append(reconstructed_k.detach().cpu().float())
+            self.compressed_keys.append(compressed_k.detach().cpu().float())
         if error is not None:
             self.reconstruction_errors.append({"layer": layer_idx, **error})
 

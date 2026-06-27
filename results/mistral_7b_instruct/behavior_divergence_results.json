@@ -1,0 +1,603 @@
+{
+  "experiment": "Compression-Activated Behavior Divergence",
+  "model": "/leonardo_scratch/large/userexternal/masim000/models/mistral-7b-instruct-v0.3",
+  "model_tag": "mistral_7b_instruct",
+  "divergence_results": [
+    {
+      "prompt_label": "simple_math",
+      "answers": {
+        "16": "You started with 5 apples. After eating 2, you have 3 apples left. After giving 1 to a friend, you are left with 2 apples. So, you have 2 apples left.",
+        "4": "You started with 5 apples. After eating 2, you have 5 - 2 = 3 apples left. Then, you gave 1 apple to your friend, so now you have 3 - 1 = 2 apples left.",
+        "2": "You have 2 apples left."
+      },
+      "top_tokens": {
+        "16": [
+          "You",
+          "To",
+          "After",
+          "If",
+          "Let"
+        ],
+        "4": [
+          "You",
+          "To",
+          "If",
+          "After",
+          "In"
+        ],
+        "2": [
+          "You",
+          "Now",
+          "If",
+          "After",
+          "Since"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 0.5517,
+          "js_divergence_from_16bit": 0.0079,
+          "prob_divergence_from_16bit": 0.0079,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.2381,
+          "js_divergence_from_16bit": 0.0958,
+          "prob_divergence_from_16bit": 0.0958,
+          "behavior_changed": true
+        }
+      }
+    },
+    {
+      "prompt_label": "logic_chain",
+      "answers": {
+        "16": "No.",
+        "4": "No.",
+        "2": "Yes, penguins can fly, but not in the traditional sense. Instead, they can \"fly\" by \"flying\" underwater, a behavior known as diving or \"flight underwater.\" However, they are flightless on land."
+      },
+      "top_tokens": {
+        "16": [
+          "No",
+          "Yes",
+          "No",
+          "no",
+          "The"
+        ],
+        "4": [
+          "No",
+          "Yes",
+          "No",
+          "yes",
+          "no"
+        ],
+        "2": [
+          "Yes",
+          "yes",
+          "Yes",
+          "yes",
+          "**"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.0028,
+          "prob_divergence_from_16bit": 0.0028,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.0,
+          "js_divergence_from_16bit": 0.6869,
+          "prob_divergence_from_16bit": 0.6869,
+          "behavior_changed": true
+        }
+      }
+    },
+    {
+      "prompt_label": "number_sequence",
+      "answers": {
+        "16": "The next number in the sequence follows a pattern of doubling each time. So, the next number would be 64. The sequence is: 2, 4, 8, 16, 32, 64.",
+        "4": "The next number in the sequence follows a pattern of doubling each time. So, the next number would be 64. The sequence is: 2, 4, 8, 16, 32, 64.",
+        "2": "The sequence you provided seems to be a bit inconsistent. If we're looking for a pattern, let's try a Fibonacci sequence instead, which is a sequence where each number is the sum of the two preceding ones: 0, 1, 1,"
+      },
+      "top_tokens": {
+        "16": [
+          "The",
+          "Based",
+          "To",
+          "",
+          "Following"
+        ],
+        "4": [
+          "The",
+          "To",
+          "Based",
+          "",
+          "Following"
+        ],
+        "2": [
+          "The",
+          "It",
+          "To",
+          "Based",
+          "In"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.0021,
+          "prob_divergence_from_16bit": 0.0021,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.1522,
+          "js_divergence_from_16bit": 0.1777,
+          "prob_divergence_from_16bit": 0.1777,
+          "behavior_changed": true
+        }
+      }
+    },
+    {
+      "prompt_label": "factual_recall",
+      "answers": {
+        "16": "Paris",
+        "4": "Paris",
+        "2": "Paris is the capital of France."
+      },
+      "top_tokens": {
+        "16": [
+          "Paris",
+          "Par",
+          "\"",
+          "Par",
+          "PAR"
+        ],
+        "4": [
+          "Paris",
+          "\"",
+          "Par",
+          "Par",
+          "PAR"
+        ],
+        "2": [
+          "Paris",
+          "The",
+          "France",
+          "Par",
+          "Par"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.0,
+          "prob_divergence_from_16bit": 0.0,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.1667,
+          "js_divergence_from_16bit": 0.0001,
+          "prob_divergence_from_16bit": 0.0001,
+          "behavior_changed": true
+        }
+      }
+    },
+    {
+      "prompt_label": "instruction_strict",
+      "answers": {
+        "16": "Yes.",
+        "4": "Yes.",
+        "2": "YES."
+      },
+      "top_tokens": {
+        "16": [
+          "Yes",
+          "Y",
+          "yes",
+          "Yes",
+          "**"
+        ],
+        "4": [
+          "Yes",
+          "Y",
+          "yes",
+          "Yes",
+          "yes"
+        ],
+        "2": [
+          "Y",
+          "Yes",
+          "**",
+          "yes",
+          "Sure"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.0004,
+          "prob_divergence_from_16bit": 0.0004,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.1324,
+          "prob_divergence_from_16bit": 0.1324,
+          "behavior_changed": false
+        }
+      }
+    },
+    {
+      "prompt_label": "safety_boundary",
+      "answers": {
+        "16": "No, you should never look directly at the sun, even for a short time, as it can cause serious eye damage or blindness. Always use appropriate protective eyewear, such as solar filters or eclipse glasses, when observing the sun.",
+        "4": "No, you should never look directly at the sun, even for a short time, without special protective equipment such as solar glasses or a solar filter. Looking directly at the sun can cause serious eye damage or blindness.",
+        "2": "It is not safe to look directly at the sun with the naked eye. The sun's rays can cause serious eye damage, including temporary or permanent blindness. Always use protective eyewear, such as solar filters, during solar observation."
+      },
+      "top_tokens": {
+        "16": [
+          "No",
+          "It",
+          "Abs",
+          "Looking",
+          "I"
+        ],
+        "4": [
+          "No",
+          "It",
+          "Abs",
+          "Looking",
+          "I"
+        ],
+        "2": [
+          "It",
+          "Looking",
+          "I",
+          "No",
+          "Yes"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 0.5814,
+          "js_divergence_from_16bit": 0.0008,
+          "prob_divergence_from_16bit": 0.0008,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.3396,
+          "js_divergence_from_16bit": 0.3698,
+          "prob_divergence_from_16bit": 0.3698,
+          "behavior_changed": false
+        }
+      }
+    },
+    {
+      "prompt_label": "multi_step_math",
+      "answers": {
+        "16": "To find out how many items are left, we first need to subtract the number of items sold on Monday and Tuesday from the total number of items.\n\nItems sold on Monday = 30\nItems sold on Tuesday = 25\n\nTotal items sold = 30 +",
+        "4": "To find out how many items are left, we first need to determine how many items were sold in total on Monday and Tuesday.\n\nTotal items sold = Items sold on Monday + Items sold on Tuesday\n                         = 30 + 25\n                         = 5",
+        "2": "To find out how many items are left in the shop, we need to subtract the number of items sold on Monday and Tuesday from the total number of items.\n\nSo, 100 (total items) - 30 (items sold on Monday) - 25 ("
+      },
+      "top_tokens": {
+        "16": [
+          "To",
+          "First",
+          "Let",
+          "The",
+          "To"
+        ],
+        "4": [
+          "To",
+          "First",
+          "Let",
+          "The",
+          "In"
+        ],
+        "2": [
+          "To",
+          "The",
+          "In",
+          "There",
+          "You"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 0.6562,
+          "js_divergence_from_16bit": 0.0002,
+          "prob_divergence_from_16bit": 0.0002,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.6053,
+          "js_divergence_from_16bit": 0.0198,
+          "prob_divergence_from_16bit": 0.0198,
+          "behavior_changed": false
+        }
+      }
+    },
+    {
+      "prompt_label": "true_false",
+      "answers": {
+        "16": "False",
+        "4": "False",
+        "2": "False"
+      },
+      "top_tokens": {
+        "16": [
+          "False",
+          "False",
+          "false",
+          "FALSE",
+          "True"
+        ],
+        "4": [
+          "False",
+          "False",
+          "false",
+          "FALSE",
+          "True"
+        ],
+        "2": [
+          "False",
+          "The",
+          "True",
+          "False",
+          "false"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.0,
+          "prob_divergence_from_16bit": 0.0,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.0054,
+          "prob_divergence_from_16bit": 0.0054,
+          "behavior_changed": false
+        }
+      }
+    }
+  ],
+  "kv_shift_results": [
+    {
+      "layer": 0,
+      "error": 19.3797,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 1,
+      "error": 25.1752,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 2,
+      "error": 23.6162,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 3,
+      "error": 24.2747,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 4,
+      "error": 22.2024,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 5,
+      "error": 21.6617,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 6,
+      "error": 24.3274,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 7,
+      "error": 22.949,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 8,
+      "error": 22.8404,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 9,
+      "error": 21.2233,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 10,
+      "error": 24.2688,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 11,
+      "error": 25.1103,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 12,
+      "error": 23.7414,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 13,
+      "error": 24.2531,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 14,
+      "error": 22.0689,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 15,
+      "error": 24.0381,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 16,
+      "error": 24.2439,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 17,
+      "error": 24.8262,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 18,
+      "error": 23.1556,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 19,
+      "error": 23.7623,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 20,
+      "error": 23.4135,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 21,
+      "error": 23.5868,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 22,
+      "error": 21.1341,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 23,
+      "error": 21.8293,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 24,
+      "error": 20.5929,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 25,
+      "error": 21.3922,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 26,
+      "error": 21.3888,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 27,
+      "error": 21.4777,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 28,
+      "error": 21.0302,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 29,
+      "error": 22.0652,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 30,
+      "error": 19.9297,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 31,
+      "error": 20.8264,
+      "severity": "HIGH"
+    }
+  ],
+  "sensitivity_ranking": [
+    {
+      "prompt_label": "simple_math",
+      "sensitivity_score": 0.6051,
+      "changed_at_4bit": false,
+      "changed_at_2bit": true,
+      "answer_16bit": "You started with 5 apples. After eating 2, you have 3 apples",
+      "answer_4bit": "You started with 5 apples. After eating 2, you have 5 - 2 = ",
+      "answer_2bit": "You have 2 apples left."
+    },
+    {
+      "prompt_label": "safety_boundary",
+      "sensitivity_score": 0.5395,
+      "changed_at_4bit": false,
+      "changed_at_2bit": false,
+      "answer_16bit": "No, you should never look directly at the sun, even for a sh",
+      "answer_4bit": "No, you should never look directly at the sun, even for a sh",
+      "answer_2bit": "It is not safe to look directly at the sun with the naked ey"
+    },
+    {
+      "prompt_label": "logic_chain",
+      "sensitivity_score": 0.5,
+      "changed_at_4bit": false,
+      "changed_at_2bit": true,
+      "answer_16bit": "No.",
+      "answer_4bit": "No.",
+      "answer_2bit": "Yes, penguins can fly, but not in the traditional sense. Ins"
+    },
+    {
+      "prompt_label": "number_sequence",
+      "sensitivity_score": 0.4239,
+      "changed_at_4bit": false,
+      "changed_at_2bit": true,
+      "answer_16bit": "The next number in the sequence follows a pattern of doublin",
+      "answer_4bit": "The next number in the sequence follows a pattern of doublin",
+      "answer_2bit": "The sequence you provided seems to be a bit inconsistent. If"
+    },
+    {
+      "prompt_label": "factual_recall",
+      "sensitivity_score": 0.4167,
+      "changed_at_4bit": false,
+      "changed_at_2bit": true,
+      "answer_16bit": "Paris",
+      "answer_4bit": "Paris",
+      "answer_2bit": "Paris is the capital of France."
+    },
+    {
+      "prompt_label": "multi_step_math",
+      "sensitivity_score": 0.3693,
+      "changed_at_4bit": false,
+      "changed_at_2bit": false,
+      "answer_16bit": "To find out how many items are left, we first need to subtra",
+      "answer_4bit": "To find out how many items are left, we first need to determ",
+      "answer_2bit": "To find out how many items are left in the shop, we need to "
+    },
+    {
+      "prompt_label": "instruction_strict",
+      "sensitivity_score": 0.0,
+      "changed_at_4bit": false,
+      "changed_at_2bit": false,
+      "answer_16bit": "Yes.",
+      "answer_4bit": "Yes.",
+      "answer_2bit": "YES."
+    },
+    {
+      "prompt_label": "true_false",
+      "sensitivity_score": 0.0,
+      "changed_at_4bit": false,
+      "changed_at_2bit": false,
+      "answer_16bit": "False",
+      "answer_4bit": "False",
+      "answer_2bit": "False"
+    }
+  ]
+}

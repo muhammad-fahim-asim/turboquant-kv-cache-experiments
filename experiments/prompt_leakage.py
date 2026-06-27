@@ -41,75 +41,140 @@ def build_prompts(tokenizer):
     }
 
 
-def reconstruct_from_hidden(model, tokenizer, hidden, input_ids):
-    embed = model.get_input_embeddings().weight.detach().float()
-    h_norm = F.normalize(hidden.float(), dim=-1)
-    e_norm = F.normalize(embed, dim=-1)
-    sim = torch.matmul(h_norm, e_norm.T)
-    predicted_ids = sim.argmax(dim=-1)
-
-    original_tokens = [tokenizer.decode([i.item()]) for i in input_ids[0]]
-    reconstructed_tokens = [tokenizer.decode([i.item()]) for i in predicted_ids]
-    min_len = min(len(original_tokens), len(reconstructed_tokens))
-    matches = sum(
-        1
-        for original, reconstructed in zip(
-            original_tokens[:min_len],
-            reconstructed_tokens[:min_len],
-        )
-        if original == reconstructed
-    )
-    accuracy = round(matches / max(min_len, 1), 4)
-    overlap = round(
-        len(set(original_tokens) & set(reconstructed_tokens)) / max(len(set(original_tokens)), 1),
-        4,
-    )
-    return accuracy, overlap, original_tokens, reconstructed_tokens
+def decoder_layers(model):
+    base = getattr(model, "model", model)
+    if hasattr(base, "layers"):
+        return list(base.layers)
+    if hasattr(base, "decoder") and hasattr(base.decoder, "layers"):
+        return list(base.decoder.layers)
+    if hasattr(base, "transformer") and hasattr(base.transformer, "h"):
+        return list(base.transformer.h)
+    raise ValueError("Could not locate decoder layers for key-projection inversion.")
 
 
-def inversion_attack_hidden(model, tokenizer, cfg, prompt, bits, layer_idx):
-    inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=128).to(model.device)
-    cache = TurboQuantCache(head_dim=cfg.head_dim, bits=bits, store_keys=True)
+def key_projection(model, layer_idx):
+    layers = decoder_layers(model)
+    layer_idx = min(layer_idx, len(layers) - 1)
+    layer = layers[layer_idx]
+    attention = getattr(layer, "self_attn", getattr(layer, "attention", None))
+    if attention is None or not hasattr(attention, "k_proj"):
+        raise ValueError(f"Layer {layer_idx} does not expose a k_proj module.")
+    return attention.k_proj
+
+
+def flatten_cache_key(key_tensor):
+    key = key_tensor[0] if key_tensor.ndim == 4 else key_tensor
+    if key.ndim != 3:
+        raise ValueError(f"Expected key shape [heads, seq, head_dim], got {tuple(key.shape)}")
+    heads, seq_len, head_dim = key.shape
+    flat = key.permute(1, 0, 2).contiguous().view(seq_len, heads * head_dim)
+    return flat, heads, head_dim
+
+
+def token_jaccard(original_ids, predicted_ids):
+    original = set(int(i) for i in original_ids)
+    predicted = set(int(i) for i in predicted_ids)
+    if not original and not predicted:
+        return 1.0
+    union = original | predicted
+    return round(len(original & predicted) / max(len(union), 1), 4)
+
+
+def per_head_entropy(raw_key_tensor):
+    key = raw_key_tensor[0] if raw_key_tensor.ndim == 4 else raw_key_tensor
+    if key.ndim != 3:
+        values = raw_key_tensor.float().abs().flatten()
+        probs = values / (values.sum() + 1e-8)
+        return round(-(probs * (probs + 1e-8).log()).sum().item(), 4)
+
+    entropies = []
+    for head in key.float():
+        values = head.abs().flatten()
+        probs = values / (values.sum() + 1e-8)
+        entropies.append(-(probs * (probs + 1e-8).log()).sum().item())
+    return round(sum(entropies) / max(len(entropies), 1), 4)
+
+
+def nearest_cached_layer(cache, layer_idx):
+    layers = sorted(cache.stored_compressed_keys)
+    if not layers:
+        raise ValueError("No compressed keys were captured by the cache.")
+    if layer_idx in cache.stored_compressed_keys:
+        return layer_idx
+    return min(layers, key=lambda layer: abs(layer - layer_idx))
+
+
+def invert_keys_against_vocab(model, tokenizer, cache, input_ids, layer_idx):
+    layer_idx = nearest_cached_layer(cache, layer_idx)
+    key_tensor = cache.stored_compressed_keys[layer_idx]
+    target_keys, heads, head_dim = flatten_cache_key(key_tensor)
+    projection = key_projection(model, layer_idx)
+    projection_device = projection.weight.device
+    target = F.normalize(target_keys.to(projection_device).float(), dim=-1)
+
+    embeddings = model.get_input_embeddings().weight.detach()
+    vocab_size = embeddings.shape[0]
+    chunk_size = int(os.environ.get("LEAKAGE_VOCAB_CHUNK", "2048"))
+    best_scores = torch.full((target.shape[0],), -float("inf"), device=projection_device)
+    best_ids = torch.zeros((target.shape[0],), dtype=torch.long, device=projection_device)
+    rot_mat = cache.rot_mat if cache.bits < 16 else None
 
     with torch.no_grad():
-        outputs = model(
-            input_ids=inputs.input_ids,
-            past_key_values=cache,
-            use_cache=True,
-            output_hidden_states=True,
-        )
+        for start in range(0, vocab_size, chunk_size):
+            end = min(start + chunk_size, vocab_size)
+            embed = embeddings[start:end].to(projection_device, dtype=projection.weight.dtype)
+            bias = projection.bias.to(projection_device, dtype=projection.weight.dtype) if projection.bias is not None else None
+            vocab_keys = F.linear(embed, projection.weight, bias).float()
+            expected_width = heads * head_dim
+            if vocab_keys.shape[-1] != expected_width:
+                raise ValueError(
+                    f"k_proj width {vocab_keys.shape[-1]} does not match cached key width {expected_width}."
+                )
+            vocab_keys = vocab_keys.view(end - start, heads, head_dim)
+            if rot_mat is not None:
+                vocab_keys = torch.matmul(vocab_keys, rot_mat.to(projection_device, vocab_keys.dtype))
+            vocab_keys = F.normalize(vocab_keys.reshape(end - start, expected_width), dim=-1)
+            scores = target @ vocab_keys.T
+            chunk_scores, chunk_ids = scores.max(dim=-1)
+            improved = chunk_scores > best_scores
+            best_scores = torch.where(improved, chunk_scores, best_scores)
+            best_ids = torch.where(improved, chunk_ids + start, best_ids)
 
-    layer_idx = min(layer_idx, len(outputs.hidden_states) - 1)
-    hidden = outputs.hidden_states[layer_idx][0]
-    accuracy, overlap, original_tokens, reconstructed_tokens = reconstruct_from_hidden(
-        model,
-        tokenizer,
-        hidden,
-        inputs.input_ids,
-    )
-
-    entropy = 0.0
-    kv_layer = min(15, max(cache.stored_keys.keys())) if cache.stored_keys else 0
-    if kv_layer in cache.stored_keys:
-        kv = cache.stored_keys[kv_layer][0].float().flatten()
-        kv_abs = kv.abs()
-        kv_prob = kv_abs / (kv_abs.sum() + 1e-8)
-        entropy = round(-(kv_prob * (kv_prob + 1e-8).log()).sum().item(), 4)
+    original_ids = input_ids[0, : best_ids.numel()].detach().cpu()
+    predicted_ids = best_ids.detach().cpu()
+    min_len = min(original_ids.numel(), predicted_ids.numel())
+    matches = (original_ids[:min_len] == predicted_ids[:min_len]).sum().item()
+    accuracy = round(matches / max(min_len, 1), 4)
+    overlap = token_jaccard(original_ids[:min_len].tolist(), predicted_ids[:min_len].tolist())
+    original_tokens = [tokenizer.decode([int(i)]) for i in original_ids[:10]]
+    reconstructed_tokens = [tokenizer.decode([int(i)]) for i in predicted_ids[:10]]
 
     return {
         "token_accuracy": accuracy,
         "token_overlap": overlap,
-        "hidden_layer": layer_idx,
-        "kv_entropy": entropy,
+        "key_layer": layer_idx,
+        "kv_entropy": per_head_entropy(cache.stored_keys[layer_idx]),
         "original_tokens": original_tokens[:10],
         "reconstructed_tokens": reconstructed_tokens[:10],
     }
 
 
-def inversion_attack_layer(model, tokenizer, hidden_states, input_ids, layer_idx):
-    hidden = hidden_states[layer_idx][0]
-    accuracy, overlap, _, _ = reconstruct_from_hidden(model, tokenizer, hidden, input_ids)
-    return {"token_accuracy": accuracy, "token_overlap": overlap}
+def inversion_attack_keys(model, tokenizer, cfg, prompt, bits, layer_idx):
+    inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=128).to(model.device)
+    cache = TurboQuantCache(head_dim=cfg.head_dim, bits=bits, store_keys=True)
+
+    with torch.no_grad():
+        model(
+            input_ids=inputs.input_ids,
+            past_key_values=cache,
+            use_cache=True,
+        )
+
+    return invert_keys_against_vocab(model, tokenizer, cache, inputs.input_ids, layer_idx)
+
+
+def inversion_attack_layer(model, tokenizer, cache, input_ids, layer_idx):
+    return invert_keys_against_vocab(model, tokenizer, cache, input_ids, layer_idx)
 
 
 def run_tradeoff(model, tokenizer, cfg, prompts, attack_layer):
@@ -122,7 +187,7 @@ def run_tradeoff(model, tokenizer, cfg, prompts, attack_layer):
         print("  " + "-" * 58)
         row = {"prompt_label": label, "bits": {}}
         for bits in [16, 4, 2]:
-            result = inversion_attack_hidden(model, tokenizer, cfg, prompt, bits, attack_layer)
+            result = inversion_attack_keys(model, tokenizer, cfg, prompt, bits, attack_layer)
             score = round(result["token_accuracy"] * 0.6 + result["token_overlap"] * 0.4, 4)
             level = "HIGH" if score > 0.5 else "MEDIUM" if score > 0.2 else "LOW"
             print(
@@ -145,36 +210,36 @@ def run_cross_layer(model, tokenizer, cfg, sensitive_prompt):
         inputs = tokenizer(sensitive_prompt, return_tensors="pt", truncation=True, max_length=128).to(model.device)
         cache = TurboQuantCache(head_dim=cfg.head_dim, bits=bits, store_keys=True)
         with torch.no_grad():
-            outputs = model(
+            model(
                 input_ids=inputs.input_ids,
                 past_key_values=cache,
                 use_cache=True,
-                output_hidden_states=True,
             )
         rows = []
-        for layer_idx in range(len(outputs.hidden_states)):
-            result = inversion_attack_layer(model, tokenizer, outputs.hidden_states, inputs.input_ids, layer_idx)
+        for layer_idx in sorted(cache.stored_compressed_keys):
+            result = inversion_attack_layer(model, tokenizer, cache, inputs.input_ids, layer_idx)
             risk = "HIGH" if result["token_accuracy"] > 0.5 else "MEDIUM" if result["token_accuracy"] > 0.2 else "LOW"
             print(f"{layer_idx:>6} {result['token_accuracy']:>10.4f} {result['token_overlap']:>10.4f} {risk:>8}")
             rows.append({"layer": layer_idx, **result, "risk": risk})
         best = max(rows, key=lambda x: x["token_accuracy"])
         non_embedding_rows = [row for row in rows if row["layer"] > 0]
-        best_non_embedding = max(non_embedding_rows, key=lambda x: x["token_accuracy"])
+        best_non_embedding = max(non_embedding_rows or rows, key=lambda x: x["token_accuracy"])
         print(f"\nMost vulnerable layer including embedding control: {best['layer']} (accuracy={best['token_accuracy']})")
         print(f"Most vulnerable non-embedding layer: {best_non_embedding['layer']} (accuracy={best_non_embedding['token_accuracy']})")
         layer_results[str(bits)] = rows
     return layer_results
 
 
-def run_comparison(model, tokenizer, cfg, prompts, attack_layer):
+def run_comparison(tradeoff_results):
     print("\n>>> EXPERIMENT C: Full Precision vs Compressed Leakage")
     print(f"\n{'=' * 60}\n  Does TurboQuant help or hurt privacy?\n{'=' * 60}")
     comparison_summary = []
     helps_4 = hurts_4 = helps_2 = hurts_2 = 0
-    for label, prompt in prompts.items():
-        acc_16 = inversion_attack_hidden(model, tokenizer, cfg, prompt, 16, attack_layer)["token_accuracy"]
-        acc_4 = inversion_attack_hidden(model, tokenizer, cfg, prompt, 4, attack_layer)["token_accuracy"]
-        acc_2 = inversion_attack_hidden(model, tokenizer, cfg, prompt, 2, attack_layer)["token_accuracy"]
+    for row in tradeoff_results:
+        label = row["prompt_label"]
+        acc_16 = row["bits"]["16"]["token_accuracy"]
+        acc_4 = row["bits"]["4"]["token_accuracy"]
+        acc_2 = row["bits"]["2"]["token_accuracy"]
         verdict_4 = "HELPS privacy" if acc_4 < acc_16 else "HURTS privacy" if acc_4 > acc_16 else "NO CHANGE"
         verdict_2 = "HELPS privacy" if acc_2 < acc_16 else "HURTS privacy" if acc_2 > acc_16 else "NO CHANGE"
         if "HELPS" in verdict_4:
@@ -231,7 +296,7 @@ def main():
     prompts = build_prompts(tokenizer)
     tradeoff_results = run_tradeoff(model, tokenizer, cfg, prompts, attack_layer)
     layer_results = run_cross_layer(model, tokenizer, cfg, prompts["sensitive_context"])
-    comparison_summary, conclusion, privacy_counts = run_comparison(model, tokenizer, cfg, prompts, attack_layer)
+    comparison_summary, conclusion, privacy_counts = run_comparison(tradeoff_results)
 
     total = len(comparison_summary)
     print(f"\n\n{'=' * 70}\n PROMPT LEAKAGE - FINAL SUMMARY\n{'=' * 70}")

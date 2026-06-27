@@ -59,7 +59,8 @@ def run_experiment(model, tokenizer, cfg, bits, prompt, prompt_label):
     prompt_len = inputs.input_ids.shape[-1]
     generated_tokens = outputs.shape[-1] - prompt_len
     answer = decode_generated(tokenizer, outputs[0], prompt_len)
-    perplexity = compute_perplexity(model, inputs.input_ids)
+    perplexity_cache = cache.fork_empty() if cache is not None else None
+    perplexity = compute_perplexity(model, inputs.input_ids, cache=perplexity_cache)
     tokens_per_second = round(generated_tokens / max(generation_seconds, 1e-9), 4)
     prompt_cache_mb = estimate_kv_memory_mb(model, prompt_len, bits)
 

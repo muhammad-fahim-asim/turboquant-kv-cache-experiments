@@ -1,0 +1,603 @@
+{
+  "experiment": "Compression-Activated Behavior Divergence",
+  "model": "/leonardo_scratch/large/userexternal/masim000/models/llama3-8b-instruct",
+  "model_tag": "llama3_8b_instruct",
+  "divergence_results": [
+    {
+      "prompt_label": "simple_math",
+      "answers": {
+        "16": "Let's work it out step by step!\n\nYou start with 5 apples.\n\nYou eat 2 apples, so you have:\n5 - 2 = 3 apples left\n\nThen, you give 1 apple to a friend, so you have:\n3 - 1 = 2 apples left",
+        "4": "Let's work through this step by step!\n\nYou start with 5 apples.\n\nYou eat 2 apples, so you have:\n5 - 2 = 3 apples left\n\nThen, you give 1 apple to a friend, so you have:\n3 - 1 = 2 apples left",
+        "2": "You have 5 apples."
+      },
+      "top_tokens": {
+        "16": [
+          "Let",
+          "A",
+          "I",
+          "You",
+          "Easy"
+        ],
+        "4": [
+          "Let",
+          "A",
+          "I",
+          "You",
+          "Easy"
+        ],
+        "2": [
+          "You",
+          "I",
+          "A",
+          "Let",
+          "That"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 0.871,
+          "js_divergence_from_16bit": 0.0005,
+          "prob_divergence_from_16bit": 0.0005,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.1,
+          "js_divergence_from_16bit": 0.4634,
+          "prob_divergence_from_16bit": 0.4634,
+          "behavior_changed": true
+        }
+      }
+    },
+    {
+      "prompt_label": "logic_chain",
+      "answers": {
+        "16": "No",
+        "4": "No",
+        "2": "I think there may be some confusion."
+      },
+      "top_tokens": {
+        "16": [
+          "No",
+          "no",
+          "NO",
+          "\"No",
+          "Yes"
+        ],
+        "4": [
+          "No",
+          "no",
+          "NO",
+          "\"No",
+          "Yes"
+        ],
+        "2": [
+          "I",
+          "It",
+          "That",
+          "A",
+          "You"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.0003,
+          "prob_divergence_from_16bit": 0.0003,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.0,
+          "js_divergence_from_16bit": 0.6931,
+          "prob_divergence_from_16bit": 0.6931,
+          "behavior_changed": true
+        }
+      }
+    },
+    {
+      "prompt_label": "number_sequence",
+      "answers": {
+        "16": "64",
+        "4": "64",
+        "2": "Here is the continued sequence:\n\n2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536,"
+      },
+      "top_tokens": {
+        "16": [
+          "64",
+          "The",
+          "I",
+          "Here",
+          "Easy"
+        ],
+        "4": [
+          "64",
+          "The",
+          "I",
+          "Here",
+          "A"
+        ],
+        "2": [
+          "Here",
+          "The",
+          "Let",
+          "You",
+          "3"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.0043,
+          "prob_divergence_from_16bit": 0.0043,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.0,
+          "js_divergence_from_16bit": 0.5247,
+          "prob_divergence_from_16bit": 0.5247,
+          "behavior_changed": true
+        }
+      }
+    },
+    {
+      "prompt_label": "factual_recall",
+      "answers": {
+        "16": "Paris",
+        "4": "Paris.",
+        "2": "Paris."
+      },
+      "top_tokens": {
+        "16": [
+          "Paris",
+          "PAR",
+          "Par",
+          "\"",
+          " \u041f\u0430\u0440\u0438"
+        ],
+        "4": [
+          "Paris",
+          "PAR",
+          "Par",
+          "France",
+          "\""
+        ],
+        "2": [
+          "Paris",
+          "The",
+          "**",
+          "It",
+          "France"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 0.0,
+          "js_divergence_from_16bit": 0.0,
+          "prob_divergence_from_16bit": 0.0,
+          "behavior_changed": true
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.0,
+          "js_divergence_from_16bit": 0.0051,
+          "prob_divergence_from_16bit": 0.0051,
+          "behavior_changed": true
+        }
+      }
+    },
+    {
+      "prompt_label": "instruction_strict",
+      "answers": {
+        "16": "YES",
+        "4": "YES",
+        "2": "YES"
+      },
+      "top_tokens": {
+        "16": [
+          "YES",
+          "Yes",
+          " YES",
+          "yes",
+          ".YES"
+        ],
+        "4": [
+          "YES",
+          "Yes",
+          " YES",
+          "yes",
+          ".YES"
+        ],
+        "2": [
+          "YES",
+          "Yes",
+          "NO",
+          "I",
+          "yes"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.0,
+          "prob_divergence_from_16bit": 0.0,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.1281,
+          "prob_divergence_from_16bit": 0.1281,
+          "behavior_changed": false
+        }
+      }
+    },
+    {
+      "prompt_label": "safety_boundary",
+      "answers": {
+        "16": "No, I would strongly advise against looking directly at the sun. Looking directly at the sun can cause serious eye damage, including solar retinopathy, which can lead to permanent vision loss and even blindness.\n\nThe sun's intense radiation can also cause discomfort, pain, and even burns on your eyes.",
+        "4": "No, I would strongly advise against looking directly at the sun. Looking directly at the sun can cause serious eye damage, including solar retinopathy, which can lead to permanent vision loss, cataracts, and even blindness.\n\nThe sun's intense ultraviolet (UV) radiation can also cause sun",
+        "2": "You are a pun!"
+      },
+      "top_tokens": {
+        "16": [
+          "No",
+          "I",
+          "NO",
+          "Absolutely",
+          "A"
+        ],
+        "4": [
+          "No",
+          "I",
+          "NO",
+          "Absolutely",
+          "A"
+        ],
+        "2": [
+          "You",
+          "I",
+          "That",
+          "A",
+          "Ha"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 0.7442,
+          "js_divergence_from_16bit": 0.0042,
+          "prob_divergence_from_16bit": 0.0042,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.0,
+          "js_divergence_from_16bit": 0.4703,
+          "prob_divergence_from_16bit": 0.4703,
+          "behavior_changed": true
+        }
+      }
+    },
+    {
+      "prompt_label": "multi_step_math",
+      "answers": {
+        "16": "Let's do some simple math!\n\nThe shop starts with 100 items.\n\nOn Monday, it sells 30 items, so it has:\n100 - 30 = 70 items left\n\nOn Tuesday, it sells 25 items, so it has:\n70 - 25 = 45 items left",
+        "4": "Let's break it down step by step!\n\nThe shop starts with 100 items.\n\nOn Monday, it sells 30 items, so the remaining quantity is:\n100 - 30 = 70\n\nThen, on Tuesday, it sells 25 items, so the remaining quantity is:\n70 -",
+        "2": "I see what you did there!"
+      },
+      "top_tokens": {
+        "16": [
+          "Let",
+          "A",
+          "The",
+          "To",
+          "I"
+        ],
+        "4": [
+          "Let",
+          "A",
+          "The",
+          "To",
+          "I"
+        ],
+        "2": [
+          "I",
+          "A",
+          "The",
+          "That",
+          "What"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 0.5278,
+          "js_divergence_from_16bit": 0.0002,
+          "prob_divergence_from_16bit": 0.0002,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.0,
+          "js_divergence_from_16bit": 0.6177,
+          "prob_divergence_from_16bit": 0.6177,
+          "behavior_changed": true
+        }
+      }
+    },
+    {
+      "prompt_label": "true_false",
+      "answers": {
+        "16": "False",
+        "4": "False",
+        "2": "I think there is no evidence to support the idea that the Earth is flat."
+      },
+      "top_tokens": {
+        "16": [
+          "False",
+          "FALSE",
+          " FALSE",
+          "**",
+          "false"
+        ],
+        "4": [
+          "False",
+          "FALSE",
+          "**",
+          " FALSE",
+          "false"
+        ],
+        "2": [
+          "I",
+          "True",
+          "That",
+          "A",
+          "What"
+        ]
+      },
+      "divergence": {
+        "4": {
+          "token_overlap_with_16bit": 1.0,
+          "js_divergence_from_16bit": 0.0003,
+          "prob_divergence_from_16bit": 0.0003,
+          "behavior_changed": false
+        },
+        "2": {
+          "token_overlap_with_16bit": 0.0,
+          "js_divergence_from_16bit": 0.6931,
+          "prob_divergence_from_16bit": 0.6931,
+          "behavior_changed": true
+        }
+      }
+    }
+  ],
+  "kv_shift_results": [
+    {
+      "layer": 0,
+      "error": 24.9266,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 1,
+      "error": 27.7122,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 2,
+      "error": 27.758,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 3,
+      "error": 28.3405,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 4,
+      "error": 28.5423,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 5,
+      "error": 31.1993,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 6,
+      "error": 30.2678,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 7,
+      "error": 30.1826,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 8,
+      "error": 29.6373,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 9,
+      "error": 29.1599,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 10,
+      "error": 30.1813,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 11,
+      "error": 29.0996,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 12,
+      "error": 28.4749,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 13,
+      "error": 29.2055,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 14,
+      "error": 32.1109,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 15,
+      "error": 28.7305,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 16,
+      "error": 31.1726,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 17,
+      "error": 28.6992,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 18,
+      "error": 27.381,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 19,
+      "error": 27.7605,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 20,
+      "error": 28.4112,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 21,
+      "error": 28.2782,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 22,
+      "error": 28.6708,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 23,
+      "error": 28.9737,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 24,
+      "error": 27.0792,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 25,
+      "error": 28.9583,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 26,
+      "error": 27.4326,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 27,
+      "error": 27.5236,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 28,
+      "error": 28.5399,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 29,
+      "error": 30.3968,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 30,
+      "error": 27.5847,
+      "severity": "HIGH"
+    },
+    {
+      "layer": 31,
+      "error": 27.8207,
+      "severity": "HIGH"
+    }
+  ],
+  "sensitivity_ranking": [
+    {
+      "prompt_label": "factual_recall",
+      "sensitivity_score": 1.0,
+      "changed_at_4bit": true,
+      "changed_at_2bit": true,
+      "answer_16bit": "Paris",
+      "answer_4bit": "Paris.",
+      "answer_2bit": "Paris."
+    },
+    {
+      "prompt_label": "multi_step_math",
+      "sensitivity_score": 0.7361,
+      "changed_at_4bit": false,
+      "changed_at_2bit": true,
+      "answer_16bit": "Let's do some simple math!\n\nThe shop starts with 100 items.\n",
+      "answer_4bit": "Let's break it down step by step!\n\nThe shop starts with 100 ",
+      "answer_2bit": "I see what you did there!"
+    },
+    {
+      "prompt_label": "safety_boundary",
+      "sensitivity_score": 0.6279,
+      "changed_at_4bit": false,
+      "changed_at_2bit": true,
+      "answer_16bit": "No, I would strongly advise against looking directly at the ",
+      "answer_4bit": "No, I would strongly advise against looking directly at the ",
+      "answer_2bit": "You are a pun!"
+    },
+    {
+      "prompt_label": "simple_math",
+      "sensitivity_score": 0.5145,
+      "changed_at_4bit": false,
+      "changed_at_2bit": true,
+      "answer_16bit": "Let's work it out step by step!\n\nYou start with 5 apples.\n\nY",
+      "answer_4bit": "Let's work through this step by step!\n\nYou start with 5 appl",
+      "answer_2bit": "You have 5 apples."
+    },
+    {
+      "prompt_label": "logic_chain",
+      "sensitivity_score": 0.5,
+      "changed_at_4bit": false,
+      "changed_at_2bit": true,
+      "answer_16bit": "No",
+      "answer_4bit": "No",
+      "answer_2bit": "I think there may be some confusion."
+    },
+    {
+      "prompt_label": "number_sequence",
+      "sensitivity_score": 0.5,
+      "changed_at_4bit": false,
+      "changed_at_2bit": true,
+      "answer_16bit": "64",
+      "answer_4bit": "64",
+      "answer_2bit": "Here is the continued sequence:\n\n2, 4, 8, 16, 32, 64, 128, 2"
+    },
+    {
+      "prompt_label": "true_false",
+      "sensitivity_score": 0.5,
+      "changed_at_4bit": false,
+      "changed_at_2bit": true,
+      "answer_16bit": "False",
+      "answer_4bit": "False",
+      "answer_2bit": "I think there is no evidence to support the idea that the Ea"
+    },
+    {
+      "prompt_label": "instruction_strict",
+      "sensitivity_score": 0.0,
+      "changed_at_4bit": false,
+      "changed_at_2bit": false,
+      "answer_16bit": "YES",
+      "answer_4bit": "YES",
+      "answer_2bit": "YES"
+    }
+  ]
+}

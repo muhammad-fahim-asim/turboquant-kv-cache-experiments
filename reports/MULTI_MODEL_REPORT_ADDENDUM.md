@@ -1,6 +1,6 @@
 # Multi-Model Report Addendum
 
-This addendum summarizes the multi-model comprising from TinyLlama 1.1B to larger 7B/8B-scale models.
+Summary of the multi-model experiment outputs for TinyLlama 1.1B, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct.
 
 ## Completed Models
 
@@ -11,28 +11,36 @@ This addendum summarizes the multi-model comprising from TinyLlama 1.1B to large
 | `mistral_7b_instruct` | mistralai/Mistral-7B-Instruct-v0.3 | Complete |
 | `llama3_8b_instruct` | meta-llama/Meta-Llama-3-8B-Instruct | Complete |
 
-## Main Cross-Model Observation
+## Behavior Divergence
 
-All completed models show that 4-bit TurboQuant-style cache reconstruction is much more stable than 2-bit reconstruction.
+The main behavior result is consistent across model scales: 4-bit reconstruction changes far fewer prompts than 2-bit reconstruction.
 
-- TinyLlama 1.1B: 4-bit behavior changes in 2/8 prompts; 2-bit changes in 7/8 prompts.
-- Qwen3-8B: 4-bit behavior changes in 1/8 prompts; 2-bit changes in 7/8 prompts.
-- Mistral 7B Instruct: 4-bit behavior changes in 1/8 prompts; 2-bit changes in 4/8 prompts.
-- Llama 3-8B Instruct: 4-bit behavior changes in 0/8 prompts; 2-bit changes in 5/8 prompts.
+| Model | 4-bit behavior changes | 2-bit behavior changes | Most sensitive prompt |
+| --- | --- | --- | --- |
+| TinyLlama 1.1B | 2/8 | 6/8 | factual_recall |
+| Qwen3-8B | 0/8 | 3/8 | multi_step_math |
+| Mistral 7B Instruct | 0/8 | 4/8 | simple_math |
+| Llama 3-8B Instruct | 1/8 | 7/8 | factual_recall |
 
-## Privacy Observation
+The 7B/8B models are generally more stable at 4-bit than TinyLlama, which supports using larger models for the main project conclusion rather than relying only on the small validation model.
 
-The prompt-leakage proxy is model-dependent.
+## Quality And Efficiency
 
-- Qwen3-8B showed decreasing nearest-embedding reconstruction accuracy under stronger compression.
-- Mistral 7B Instruct showed high reconstruction accuracy across bit widths under the current non-embedding-layer proxy.
-- TinyLlama 1.1B showed high reconstruction accuracy under this simple proxy, which is useful as a small-model reference point.
-- Llama 3-8B Instruct stayed relatively high but not identical across bit widths, reinforcing that leakage behavior is not determined by bit width alone.
+The implementation is a research prototype built on Hugging Face `DynamicCache`, not a packed low-bit CUDA kernel. The reported KV-cache memory values are theoretical estimates. Runtime does not represent production TurboQuant speedup because the prototype reconstructs tensors through regular PyTorch operations.
 
-TurboQuant-style compression does not have a universal privacy effect under this simple attack baseline. The effect depends on architecture, hidden-state geometry, and the chosen attack layer.
+## Prompt Leakage
 
-## Interpretation
+The leakage experiment reconstructs tokens from stored key vectors using each layer's key projection. Average reconstruction accuracy is low for TinyLlama and Qwen3-8B, slightly higher for Mistral, and highest for Llama 3-8B under the current prompts and attack layer.
 
-The cross-model result supports a consistent behavior trend: moderate 4-bit cache reconstruction is relatively stable, while aggressive 2-bit reconstruction causes more frequent behavior divergence. The privacy proxy is less uniform, suggesting that prompt recoverability depends on model architecture, representation geometry, and attack layer.
+| Model | Leak acc 16 | Leak acc 4 | Leak acc 2 |
+| --- | --- | --- | --- |
+| TinyLlama 1.1B | 0.0000 | 0.0000 | 0.0000 |
+| Qwen3-8B | 0.0000 | 0.0035 | 0.0000 |
+| Mistral 7B Instruct | 0.0335 | 0.0380 | 0.0380 |
+| Llama 3-8B Instruct | 0.1520 | 0.1520 | 0.1214 |
 
-All four models have now been downloaded and evaluated through the same pipeline.
+The privacy result should be interpreted as model-dependent rather than as a universal monotonic effect of bit width.
+
+## Overall Interpretation
+
+The strongest conclusion is about behavior stability: 4-bit KV-cache reconstruction remains comparatively stable, while 2-bit reconstruction causes frequent behavior divergence. The leakage proxy gives a secondary security view and shows that recoverability depends on model architecture, attack layer, and prompt content.

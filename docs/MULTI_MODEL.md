@@ -1,6 +1,6 @@
 # Multi-Model Extension
 
-The completed project evaluates the same three experiments on TinyLlama 1.1B, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct. This keeps the small-model validation while adding the 7B/8B-scale evidence recommended.
+The completed experiments cover TinyLlama 1.1B, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct. 
 
 ## Supported Models
 
@@ -13,7 +13,7 @@ The completed project evaluates the same three experiments on TinyLlama 1.1B, Qw
 
 ## Download TinyLlama 1.1B
 
-```bash
+```
 cd ~/BDA-Project
 source $SCRATCH/venvs/qwen/bin/activate
 python scripts/download_model.py \
@@ -27,7 +27,7 @@ First accept/get the Meta Llama license on Hugging Face for `meta-llama/Meta-Lla
 
 Then on Leonardo:
 
-```bash
+```
 cd ~/BDA-Project
 source $SCRATCH/venvs/qwen/bin/activate
 source scripts/load_env.sh
@@ -40,7 +40,7 @@ If the account is not approved, Hugging Face will return an access/gated-model e
 
 ## Download Mistral 7B Instruct
 
-```bash
+```
 cd ~/BDA-Project
 source $SCRATCH/venvs/qwen/bin/activate
 python scripts/download_model.py \
@@ -52,7 +52,7 @@ python scripts/download_model.py \
 
 Each model suite runs the three named experiments and writes to `results/<model_tag>/`.
 
-```bash
+```
 cd ~/BDA-Project
 ./scripts/submit_model_suite.sh tinyllama_1_1b $SCRATCH/models/tinyllama-1.1b-chat-v1.0
 ./scripts/submit_model_suite.sh qwen3_8b $SCRATCH/models/qwen3-8b
@@ -62,7 +62,7 @@ cd ~/BDA-Project
 
 Check jobs:
 
-```bash
+```
 squeue -u $USER
 ```
 
@@ -70,19 +70,19 @@ squeue -u $USER
 
 After runs finish:
 
-```bash
+```
 python scripts/compare_models.py
 ```
 
-This creates:
+Output:
 
-```text
+```
 reports/MODEL_COMPARISON.md
 ```
 
 Each model writes:
 
-```text
+```
 results/<model_tag>/quality_efficiency_results.json
 results/<model_tag>/behavior_divergence_results.json
 results/<model_tag>/prompt_leakage_results.json

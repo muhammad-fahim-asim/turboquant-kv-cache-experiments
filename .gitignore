@@ -9,9 +9,8 @@ venv/
 .env.*
 !.env.example
 
-# Leonardo / experiment outputs
+# Leonardo runtime outputs
 logs/
-results/
 models/
 
 # Large model files
@@ -30,4 +29,3 @@ Thumbs.db
 # Hugging Face and cache folders
 .cache/
 huggingface/
-

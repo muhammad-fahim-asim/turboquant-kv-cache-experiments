@@ -1,29 +1,29 @@
 # Architecture
 
-The project is organized as a small research codebase.
+Repository layout and execution structure.
 
 ## Top-Level Structure
 
-```text
+```
 BDA-Project/
   turboquant_kv/        reusable implementation package
   experiments/          named experiment modules
   slurm/                Leonardo batch jobs
   scripts/              setup, download, job submission, and analysis utilities
-  docs/                 documentation and project notes
-  reports/              generated and written report artifacts
-  results/              generated model outputs on Leonardo
-  logs/                 generated Slurm logs on Leonardo
+  docs/                 architecture, runbook, and validation notes
+  reports/              result summaries and analysis files
+  results/              Leonardo model outputs
+  logs/                 Slurm logs
 ```
 
 ## Shared Package
 
 `turboquant_kv/` contains reusable building blocks:
 
-- `cache.py`: TurboQuant-style `DynamicCache` prototype.
+- `cache.py`: TurboQuant-style `DynamicCache` prototype with per-head key quantization, rotation reuse, and per-layer compressed-key capture.
 - `config.py`: environment-driven configuration for model path, model tag, output directory, max generation tokens, and head dimension.
-- `modeling.py`: model/tokenizer loading, prompt creation, answer decoding, generation timing, perplexity, and KV-cache memory estimates.
-- `metrics.py`: token overlap and probability-divergence metrics.
+- `modeling.py`: model/tokenizer loading, prompt creation, answer decoding, generation timing, compressed-cache perplexity, and key/value-aware KV-cache memory estimates.
+- `metrics.py`: Jaccard token overlap and Jensen-Shannon distribution-divergence metrics.
 
 ## Experiment Layer
 
@@ -31,11 +31,11 @@ BDA-Project/
 
 - `quality_efficiency.py`: quality, generation speed, reconstruction error, and theoretical KV-cache footprint.
 - `behavior_divergence.py`: behavior changes under 4-bit and 2-bit cache reconstruction.
-- `prompt_leakage.py`: nearest-embedding prompt reconstruction proxy and non-embedding leakage analysis.
+- `prompt_leakage.py`: key-projection prompt reconstruction proxy using stored cache keys and per-head raw-key entropy.
 
 These are executed on GPU nodes through Slurm. Direct module execution is useful only inside an allocated GPU job:
 
-```bash
+```
 python -m experiments.quality_efficiency
 python -m experiments.behavior_divergence
 python -m experiments.prompt_leakage
@@ -56,20 +56,20 @@ python -m experiments.prompt_leakage
 
 Each model writes to:
 
-```text
+```
 results/<model_tag>/
 ```
 
 with descriptive result names:
 
-```text
+```
 quality_efficiency_results.json
 behavior_divergence_results.json
 prompt_leakage_results.json
 ```
 
-Human-readable reports live under:
+Report files live under:
 
-```text
+```
 reports/
 ```

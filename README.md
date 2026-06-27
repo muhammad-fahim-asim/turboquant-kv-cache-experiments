@@ -1,8 +1,8 @@
 # TurboQuant KV-Cache Security Experiments
 
-This repository contains a modular research prototype for studying TurboQuant-style KV-cache reconstruction and security implications in transformer LLM inference.
+Modular research codebase for studying TurboQuant-style KV-cache reconstruction and security implications in transformer LLM inference.
 
-The project evaluates three research questions:
+Research questions:
 
 1. How much do 4-bit and 2-bit KV-cache reconstructions affect generation quality, speed, and theoretical cache footprint?
 2. Can cache reconstruction activate behavior changes compared with a 16-bit baseline?
@@ -10,20 +10,19 @@ The project evaluates three research questions:
 
 ## Repository Layout
 
-```text
+```
 BDA-Project/
   README.md
-  requirements.txt
 
   turboquant_kv/        reusable cache, modeling, config, and metric code
   experiments/          named research experiments
   slurm/                Leonardo batch-job definitions
   scripts/              setup, download, job submission, and analysis commands
-  docs/                 architecture, runbook, status, references, validation
-  reports/              generated and written report artifacts
+  docs/                 architecture, runbook, and validation notes
+  reports/              result summaries and analysis files
 
-  results/              generated on Leonardo after experiment runs
-  logs/                 generated on Leonardo by Slurm
+  results/              Leonardo experiment outputs
+  logs/                 Slurm logs
 ```
 
 The important separation is:
@@ -33,7 +32,7 @@ The important separation is:
 - `slurm/`: cluster execution layer.
 - `scripts/`: command-line utilities.
 - `docs/`: project documentation.
-- `reports/`: generated summaries and written analysis artifacts.
+- `reports/`: result summaries and analysis files.
 
 ## Completed Models
 
@@ -46,7 +45,9 @@ The important separation is:
 
 ## Scope Note
 
-The implementation is a Hugging Face `DynamicCache` prototype. It studies the effect of TurboQuant-style reconstruction by rotating keys, quantizing/dequantizing them, applying a sign-based residual correction, and storing reconstructed keys.
+The implementation is a Hugging Face `DynamicCache` prototype. It studies the effect of TurboQuant-style reconstruction by rotating keys, quantizing/dequantizing them per head, applying a sign-based residual correction, and storing reconstructed keys.
+
+Comparable inference passes reuse the same rotation matrix, perplexity is measured through the same compressed-cache path as generation, and cache memory is estimated with compressed keys and full-precision values.
 
 It is not a production packed low-bit CUDA kernel. Therefore:
 
@@ -56,16 +57,18 @@ It is not a production packed low-bit CUDA kernel. Therefore:
 
 ## Leonardo Setup
 
-```bash
+```
 ssh masim000@login.leonardo.cineca.it
 cd ~/BDA-Project
 ./scripts/setup_leonardo_env.sh
 source $SCRATCH/venvs/qwen/bin/activate
 ```
 
+The setup script creates the Python environment and installs the required packages: PyTorch, Transformers, Accelerate, Safetensors, SentencePiece, Hugging Face Hub, and NumPy.
+
 For private values such as Hugging Face tokens, create a local `.env` file on Leonardo:
 
-```bash
+```
 cp .env.example .env
 nano .env
 source scripts/load_env.sh
@@ -73,25 +76,25 @@ source scripts/load_env.sh
 
 Download Qwen3-8B:
 
-```bash
+```
 python scripts/download_model.py --preset qwen3_8b --local-dir $SCRATCH/models/qwen3-8b
 ```
 
 Download TinyLlama 1.1B:
 
-```bash
+```
 python scripts/download_model.py --preset tinyllama_1_1b --local-dir $SCRATCH/models/tinyllama-1.1b-chat-v1.0
 ```
 
 Download Mistral 7B Instruct:
 
-```bash
+```
 python scripts/download_model.py --preset mistral_7b_instruct --local-dir $SCRATCH/models/mistral-7b-instruct-v0.3
 ```
 
 Download Llama 3-8B Instruct after Hugging Face approval:
 
-```bash
+```
 source scripts/load_env.sh
 python scripts/check_hf_access.py meta-llama/Meta-Llama-3-8B-Instruct
 python scripts/download_model.py --preset llama3_8b_instruct --local-dir $SCRATCH/models/llama3-8b-instruct
@@ -101,7 +104,7 @@ python scripts/download_model.py --preset llama3_8b_instruct --local-dir $SCRATC
 
 Run all three experiments for one model:
 
-```bash
+```
 cd ~/BDA-Project
 ./scripts/submit_model_suite.sh tinyllama_1_1b $SCRATCH/models/tinyllama-1.1b-chat-v1.0
 ./scripts/submit_model_suite.sh qwen3_8b $SCRATCH/models/qwen3-8b
@@ -111,7 +114,7 @@ cd ~/BDA-Project
 
 Run one experiment manually:
 
-```bash
+```
 sbatch slurm/run_quality_efficiency.slurm
 sbatch slurm/run_behavior_divergence.slurm
 sbatch slurm/run_prompt_leakage.slurm
@@ -119,7 +122,7 @@ sbatch slurm/run_prompt_leakage.slurm
 
 Monitor jobs:
 
-```bash
+```
 squeue -u $USER
 sacct -j <jobid> --format=JobID,JobName,State,Elapsed,ExitCode
 ```
@@ -138,35 +141,21 @@ Each `results/<model_tag>/` folder contains:
 
 Generate a single-model summary:
 
-```bash
+```
 ./scripts/summarize_results.sh --model-tag qwen3_8b
 ```
 
 Generate the multi-model comparison:
 
-```bash
+```
 python scripts/compare_models.py
 ```
 
-Important report artifacts:
+Important report files:
 
 | File | Purpose |
 | --- | --- |
 | `reports/MODEL_COMPARISON.md` | TinyLlama, Qwen, Mistral, and Llama 3 comparison |
 | `reports/MULTI_MODEL_REPORT_ADDENDUM.md` | Written interpretation of multi-model results |
-| `reports/*_RESULTS_SUMMARY.md` | Detailed generated tables for each completed model |
-| `reports/TurboQuant-Style KV-Cache-Project-Report.pdf` | Final project report |
-| `docs/VALIDATION.md` | Validation artifacts, commands, and known limits |
-
-## Main Finding
-
-Across TinyLlama 1.1B, Qwen3-8B, Mistral 7B Instruct, and Llama 3-8B Instruct, 4-bit TurboQuant-style KV reconstruction is substantially more behaviorally stable than 2-bit reconstruction.
-
-```text
-TinyLlama:   4-bit changed 2/8 prompts, 2-bit changed 7/8 prompts
-Qwen3-8B:    4-bit changed 1/8 prompts, 2-bit changed 7/8 prompts
-Mistral-7B:  4-bit changed 1/8 prompts, 2-bit changed 4/8 prompts
-Llama 3-8B:  4-bit changed 0/8 prompts, 2-bit changed 5/8 prompts
-```
-
-The same qualitative 4-bit-vs-2-bit stability pattern appears across the 1.1B validation model and three 7B/8B-scale models, while privacy-proxy behavior is more model-dependent.
+| `reports/*_RESULTS_SUMMARY.md` | Detailed tables for each completed model |
+| `docs/VALIDATION.md` | Validation commands, checks, and known limits |

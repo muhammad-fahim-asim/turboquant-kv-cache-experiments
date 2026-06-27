@@ -17,9 +17,9 @@ MODEL_NAMES = {
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Generate a results summary from one model result folder.")
+    parser = argparse.ArgumentParser(description="Write a results summary from one model result folder.")
     parser.add_argument("--model-tag", default="qwen3_8b", help="Model result folder under results/.")
-    parser.add_argument("--output", help="Markdown output path for the generated results summary.")
+    parser.add_argument("--output", help="Markdown output path for the results summary.")
     return parser.parse_args()
 
 
@@ -96,16 +96,16 @@ def summarize_quality_efficiency(data):
     text = [
         "## Experiment 1: Quality and Efficiency Baseline",
         "",
-        "This experiment compares full precision with 4-bit and 2-bit TurboQuant-style KV-cache reconstruction.",
+        "Comparison of full precision with 4-bit and 2-bit TurboQuant-style KV-cache reconstruction.",
         "",
         table(
             ["Bits", "Avg Perplexity", "Avg Tok/s", "Est. Prompt KV MB", "Avg Raw Error", "Avg Corrected Error"],
             rows,
         ),
         "",
-        "Answer snippets:",
+        "Sample outputs:",
         "",
-        table(["Prompt", "Bits", "Generated answer snippet"], answer_rows),
+        table(["Prompt", "Bits", "Answer snippet"], answer_rows),
     ]
     return "\n".join(text) + "\n", {"quality_efficiency_rows": rows}
 
@@ -129,10 +129,10 @@ def summarize_behavior_divergence(data):
         div_rows.append([
             r.get("prompt_label"),
             fmt(d4.get("token_overlap_with_16bit")),
-            fmt(d4.get("prob_divergence_from_16bit")),
+            fmt(d4.get("js_divergence_from_16bit", d4.get("prob_divergence_from_16bit"))),
             d4.get("behavior_changed"),
             fmt(d2.get("token_overlap_with_16bit")),
-            fmt(d2.get("prob_divergence_from_16bit")),
+            fmt(d2.get("js_divergence_from_16bit", d2.get("prob_divergence_from_16bit"))),
             d2.get("behavior_changed"),
         ])
 
@@ -154,11 +154,11 @@ def summarize_behavior_divergence(data):
         table(
             [
                 "Prompt",
-                "4-bit overlap",
-                "4-bit prob div",
+                "4-bit Jaccard",
+                "4-bit JS div",
                 "4-bit changed",
-                "2-bit overlap",
-                "2-bit prob div",
+                "2-bit Jaccard",
+                "2-bit JS div",
                 "2-bit changed",
             ],
             div_rows,
@@ -231,8 +231,6 @@ def summarize_prompt_leakage(data):
         "Average prompt leakage risk score by bit width:",
         "",
         table(["Bits", "Avg risk score", "Prompts"], risk_rows),
-        "",
-        f"Script conclusion: {data.get('conclusion', '-')}",
     ]
     return "\n".join(text) + "\n", {"prompt_leakage_layer_rows": layer_rows}
 
@@ -259,8 +257,6 @@ def write_results_summary(model_tag, output_path=None):
     model_name = MODEL_NAMES.get(model_tag, model_tag)
     content = [
         "# Results Summary",
-        "",
-        f"Generated: {datetime.now().isoformat(timespec='seconds')}",
         "",
         f"Model: {model_name}.",
         "",

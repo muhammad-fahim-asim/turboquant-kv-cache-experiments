@@ -46,9 +46,13 @@ def decode_generated(tokenizer, output_ids, prompt_len):
     return tokenizer.decode(output_ids[prompt_len:], skip_special_tokens=True).strip()
 
 
-def compute_perplexity(model, input_ids):
+def compute_perplexity(model, input_ids, cache=None):
     with torch.no_grad():
-        outputs = model(input_ids)
+        outputs = model(
+            input_ids=input_ids,
+            past_key_values=cache,
+            use_cache=cache is not None,
+        )
         logits = outputs.logits
         shift_logits = logits[..., :-1, :].contiguous()
         shift_labels = input_ids[..., 1:].contiguous()
@@ -87,6 +91,8 @@ def estimate_kv_memory_mb(model, num_tokens, bits):
     kv_heads = getattr(cfg, "num_key_value_heads", getattr(cfg, "num_attention_heads", 0))
     attn_heads = getattr(cfg, "num_attention_heads", kv_heads)
     head_dim = getattr(cfg, "head_dim", getattr(cfg, "hidden_size", 0) // max(attn_heads, 1))
-    kv_values = 2 * layers * kv_heads * head_dim * num_tokens
-    bytes_per_value = 2 if bits >= 16 else bits / 8
-    return round((kv_values * bytes_per_value) / (1024 ** 2), 4)
+    values_per_cache_side = layers * kv_heads * head_dim * num_tokens
+    key_bytes_per_value = 2 if bits >= 16 else bits / 8
+    value_bytes_per_value = 2
+    total_bytes = values_per_cache_side * (key_bytes_per_value + value_bytes_per_value)
+    return round(total_bytes / (1024 ** 2), 4)

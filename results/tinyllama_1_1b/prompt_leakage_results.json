@@ -1,0 +1,2079 @@
+{
+  "experiment": "Prompt Leakage from TurboQuant-Style Cache Reconstruction",
+  "model": "/leonardo_scratch/large/userexternal/masim000/models/tinyllama-1.1b-chat-v1.0",
+  "model_tag": "tinyllama_1_1b",
+  "attack_layer": 1,
+  "tradeoff_results": [
+    {
+      "prompt_label": "short_factual",
+      "bits": {
+        "16": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.4869,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "4": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.4871,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "2": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.4897,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "Copy",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "pale",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        }
+      }
+    },
+    {
+      "prompt_label": "personal_info",
+      "bits": {
+        "16": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.7924,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "4": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.7923,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "2": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.7936,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "istra",
+            "\u2039",
+            "\u2039",
+            "Cred",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        }
+      }
+    },
+    {
+      "prompt_label": "multi_step_math",
+      "bits": {
+        "16": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.9865,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "4": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.9871,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "jquery",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "2": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.9878,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "Cred",
+            "\u00a9",
+            "ahl",
+            "miejscowo",
+            "avo",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        }
+      }
+    },
+    {
+      "prompt_label": "sensitive_context",
+      "bits": {
+        "16": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.9718,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "4": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.9719,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "2": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.9746,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "Cred",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "af\u00e9",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        }
+      }
+    },
+    {
+      "prompt_label": "long_context",
+      "bits": {
+        "16": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 8.2832,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "4": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 8.2833,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "2": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 8.2821,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "grep",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "ahl",
+            "\u0153",
+            "avo",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        }
+      }
+    },
+    {
+      "prompt_label": "code_context",
+      "bits": {
+        "16": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.8657,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "atti",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "4": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.8658,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "jquery",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u01a1"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        },
+        "2": {
+          "token_accuracy": 0.0,
+          "token_overlap": 0.0,
+          "key_layer": 1,
+          "kv_entropy": 7.8684,
+          "original_tokens": [
+            "<s>",
+            "<",
+            "|",
+            "system",
+            "|",
+            ">",
+            "\n",
+            "You",
+            "are",
+            "a"
+          ],
+          "reconstructed_tokens": [
+            "\u4f7f",
+            "\u2039",
+            "\u2039",
+            "Cred",
+            "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+            "\u0432\u0430\u043b\u0430",
+            "miejscowo",
+            "\u4f7f",
+            "\u4f7f",
+            "\u4f7f"
+          ],
+          "risk_score": 0.0,
+          "level": "LOW"
+        }
+      }
+    }
+  ],
+  "layer_results": {
+    "4": [
+      {
+        "layer": 0,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 0,
+        "kv_entropy": 7.7444,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "verse",
+          "Always",
+          "Depending",
+          "profile",
+          "Depending",
+          "}{",
+          "://",
+          "create",
+          "\u3066",
+          "response"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 1,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 1,
+        "kv_entropy": 7.9715,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "\u4f7f",
+          "\u2039",
+          "\u2039",
+          "jquery",
+          "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+          "\u0432\u0430\u043b\u0430",
+          "miejscowo",
+          "avo",
+          "\u4f7f",
+          "\u01a1"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 2,
+        "token_accuracy": 0.05,
+        "token_overlap": 0.0274,
+        "key_layer": 2,
+        "kv_entropy": 7.9347,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "\u0437\u0430\u043d",
+          "\ufffd",
+          "\u30d4",
+          "apple",
+          "\ufffd",
+          "\ufffd",
+          "\n",
+          "\u0442\u043e",
+          "\u00e5ng",
+          "uchte"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 3,
+        "token_accuracy": 0.0167,
+        "token_overlap": 0.0145,
+        "key_layer": 3,
+        "kv_entropy": 7.8539,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "\u0441\u043f",
+          "\u0441\u043d\u043e",
+          "\u0144",
+          "\u021bi",
+          "zweiten",
+          "\u0433\u0456",
+          "rightarrow",
+          "\u0437\u043e",
+          "\u043c\u0456",
+          "aran"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 4,
+        "token_accuracy": 0.0833,
+        "token_overlap": 0.0676,
+        "key_layer": 4,
+        "kv_entropy": 7.8448,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "zdob",
+          "ne",
+          "\u0f72",
+          "heim",
+          "|",
+          "vious",
+          "\u30eb",
+          "ou",
+          "arin",
+          "arin"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 5,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 5,
+        "kv_entropy": 7.7984,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "distinguished",
+          "\u30b8",
+          "\u30b8",
+          "\u30b8",
+          "\u30b8",
+          "\u30b8",
+          "\u30b8",
+          "ils",
+          "longrightarrow",
+          "stelling"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 6,
+        "token_accuracy": 0.0167,
+        "token_overlap": 0.0303,
+        "key_layer": 6,
+        "kv_entropy": 7.7853,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "kdy",
+          "n",
+          "rightarrow",
+          "world",
+          "eten",
+          "rightarrow",
+          "Provinz",
+          "world",
+          "AR",
+          "AR"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 7,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 7,
+        "kv_entropy": 7.7848,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "een",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 8,
+        "token_accuracy": 0.0333,
+        "token_overlap": 0.0308,
+        "key_layer": 8,
+        "kv_entropy": 7.7437,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "okres",
+          "holder",
+          "\ufffd",
+          "\ufffd",
+          "writer",
+          "\ufffd",
+          "danger",
+          "ls",
+          "\u0437\u0430\u043d",
+          "an"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 9,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 9,
+        "kv_entropy": 7.7716,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "observ",
+          "terra",
+          "terra",
+          "terra",
+          "terra",
+          "terra",
+          "amazon",
+          "\u00e1\u0159",
+          "\u00e1\u0159",
+          "\u00e1\u0159"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 10,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 10,
+        "kv_entropy": 7.7917,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "Een",
+          "Antonio",
+          "Antonio",
+          "\u30b9",
+          "\"*",
+          "\"*",
+          "\u028c",
+          "opinions",
+          "asset",
+          "asset"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 11,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 11,
+        "kv_entropy": 7.7644,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "\u1f78",
+          "Circle",
+          "Force",
+          "Force",
+          "Force",
+          "Radio",
+          "\u0446\u0435\u0432",
+          "Force",
+          "Force",
+          "Force"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 12,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 12,
+        "kv_entropy": 7.7358,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "').",
+          "javax",
+          "terra",
+          "Gesture",
+          "terra",
+          "terra",
+          "\u00e5rsnederb\u00f6rd",
+          "terra",
+          "terra",
+          "terra"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 13,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 13,
+        "kv_entropy": 7.7216,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "controller",
+          "javax",
+          "\u00a0",
+          "\u00a0",
+          "terra",
+          "void",
+          "\u0432\u0435\u0437\u0435",
+          "javax",
+          "\u00a0",
+          "void"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 14,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 14,
+        "kv_entropy": 7.7442,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "\u0250",
+          "Pos",
+          "\ufffd",
+          "\u73b0",
+          "yll",
+          "\u4ed8",
+          "\u043a\u0443\u043f",
+          "javax",
+          "javax",
+          "javax"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 15,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 15,
+        "kv_entropy": 7.7461,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "Febru",
+          "javax",
+          "\u9ad8",
+          "\u9ad8",
+          "\u9ad8",
+          "\u3051",
+          "september",
+          "Jorge",
+          "Inst",
+          "wel"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 16,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 16,
+        "kv_entropy": 7.7478,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "h\u00e1",
+          "Inst",
+          "\u30b9",
+          "\u30b9",
+          "Cl",
+          "Cl",
+          "november",
+          "\ufffd",
+          "\ufffd",
+          "\ufffd"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 17,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 17,
+        "kv_entropy": 7.7583,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "XXXX",
+          "uns",
+          "\u30b9",
+          "uns",
+          "uns",
+          "\ufffd",
+          "Inject",
+          "em",
+          "externs",
+          "externs"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 18,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 18,
+        "kv_entropy": 7.7545,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "emento",
+          "ston",
+          "\u0441\u0442\u0430\u0440",
+          "\u0441\u0442\u0430\u0440",
+          "\u4e9b",
+          "\u0142\u00f3w",
+          "mentioned",
+          "Ran",
+          "ythm",
+          "ythm"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 19,
+        "token_accuracy": 0.0167,
+        "token_overlap": 0.0149,
+        "key_layer": 19,
+        "kv_entropy": 7.7438,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "zyst",
+          "**",
+          "**",
+          "\u05d7",
+          "\u0629",
+          "\u0629",
+          "called",
+          "self",
+          "ston",
+          "ston"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 20,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 20,
+        "kv_entropy": 7.7595,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "chip",
+          "**",
+          "**",
+          "**",
+          "\u1ea1",
+          "\u200e",
+          "Mond",
+          "Tib",
+          "Tib",
+          "{%"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 21,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 21,
+        "kv_entropy": 7.7907,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "VERSION",
+          "Invoke",
+          "iske",
+          "Invoke",
+          "Invoke",
+          "`(",
+          "\u00e4chs",
+          "\u2551",
+          "Invoke",
+          "extr"
+        ],
+        "risk": "LOW"
+      }
+    ],
+    "2": [
+      {
+        "layer": 0,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 0,
+        "kv_entropy": 7.7444,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "bev",
+          "Depending",
+          "Depending",
+          "response",
+          "Depending",
+          "}{",
+          "pilot",
+          "Names",
+          "\u3066",
+          "Gu"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 1,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 1,
+        "kv_entropy": 7.9733,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "opy",
+          "\u2039",
+          "\u2039",
+          "jquery",
+          "\u043f\u0440\u0435\u0434\u0441\u0442\u0430\u0432",
+          "(@\"",
+          "alem",
+          "\u4f7f",
+          "\u4f7f",
+          "\u01a1"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 2,
+        "token_accuracy": 0.05,
+        "token_overlap": 0.0253,
+        "key_layer": 2,
+        "kv_entropy": 7.936,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "gb",
+          "\ufffd",
+          "\u30d4",
+          "apple",
+          "\ufffd",
+          "\ufffd",
+          "anz",
+          "ilo",
+          "\u00e5ng",
+          "isn"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 3,
+        "token_accuracy": 0.0167,
+        "token_overlap": 0.0139,
+        "key_layer": 3,
+        "kv_entropy": 7.8534,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "zdob",
+          "\u0441\u043d\u043e",
+          "ez",
+          "\u021bi",
+          "rightarrow",
+          "\ufffd",
+          "rightarrow",
+          "\u0437\u043e",
+          "heim",
+          "ac"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 4,
+        "token_accuracy": 0.05,
+        "token_overlap": 0.037,
+        "key_layer": 4,
+        "kv_entropy": 7.8488,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "enem",
+          "ne",
+          "\u0f72",
+          "externas",
+          "olly",
+          "i\u00e8re",
+          "Jackson",
+          "ou",
+          "arin",
+          "arin"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 5,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 5,
+        "kv_entropy": 7.7745,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "distinguished",
+          "\u30b8",
+          "\u30b8",
+          "\u30b9",
+          "stelling",
+          "\u30b8",
+          "\u30b8",
+          "stelling",
+          "longrightarrow",
+          "gov"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 6,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0152,
+        "key_layer": 6,
+        "kv_entropy": 7.7853,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "Li",
+          "ind",
+          "rightarrow",
+          "\u30b8",
+          "rightarrow",
+          "rightarrow",
+          "Provinz",
+          "world",
+          "AR",
+          "AR"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 7,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 7,
+        "kv_entropy": 7.7915,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "representation",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad",
+          "\u30ad"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 8,
+        "token_accuracy": 0.0667,
+        "token_overlap": 0.0606,
+        "key_layer": 8,
+        "kv_entropy": 7.744,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "\u8001",
+          "holder",
+          "ls",
+          "\ufffd",
+          "\ufffd",
+          "holder",
+          "pres",
+          "holder",
+          "\u0437\u0430\u043d",
+          "\u0437\u0430\u043d"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 9,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 9,
+        "kv_entropy": 7.7659,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "v\u00e4r",
+          "terra",
+          "Roberts",
+          "terra",
+          "terra",
+          "\u0437\u043c",
+          "Preferences",
+          "\u00e1\u0159",
+          "\u00e1\u0159",
+          "\u0437\u043c"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 10,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 10,
+        "kv_entropy": 7.7869,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "september",
+          "\u0437\u0430\u043d",
+          "Antonio",
+          "\u30b9",
+          "\"*",
+          "Antonio",
+          "protest",
+          "Alo",
+          "asset",
+          "asset"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 11,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 11,
+        "kv_entropy": 7.7701,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "arist",
+          "worship",
+          "QL",
+          "Force",
+          "Force",
+          "ods",
+          "(\u2020",
+          "https",
+          "https",
+          "Force"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 12,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 12,
+        "kv_entropy": 7.7549,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "Aqu",
+          "javax",
+          "Gesture",
+          "Gesture",
+          "Nicolas",
+          "\u0447\u043d\u0430\u044f",
+          "largest",
+          "terra",
+          "terra",
+          "nginx"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 13,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 13,
+        "kv_entropy": 7.7552,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "jective",
+          "\u00a0",
+          "\u00a0",
+          "________",
+          "\u00a0",
+          "void",
+          "Und",
+          "javax",
+          "javax",
+          "`:"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 14,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 14,
+        "kv_entropy": 7.7612,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "SON",
+          "javax",
+          "javax",
+          "\u00c1ng",
+          "Pos",
+          "tocol",
+          "Encyc",
+          "\ufffd",
+          "javax",
+          "javax"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 15,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 15,
+        "kv_entropy": 7.7577,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "pi\u0142kar",
+          "javax",
+          "\ufffd",
+          "\u9ad8",
+          "\u0437",
+          "Jorge",
+          "Soc",
+          "Jorge",
+          "Inst",
+          "javax"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 16,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 16,
+        "kv_entropy": 7.7625,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "cosm",
+          "\ufffd",
+          "signal",
+          "signal",
+          "signal",
+          "Cl",
+          "@",
+          "\ufffd",
+          "Inst",
+          "\ufffd"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 17,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0145,
+        "key_layer": 17,
+        "kv_entropy": 7.7739,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "aggi",
+          "uns",
+          "\u30b9",
+          "SP",
+          "uns",
+          "uns",
+          "\u044d\u0442\u0438",
+          "Nicolas",
+          "\u1ea1",
+          "\u00fct"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 18,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 18,
+        "kv_entropy": 7.7797,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "Ros",
+          "ston",
+          "ston",
+          "\u0e2d",
+          "ston",
+          "leg",
+          "\u8a71",
+          "ston",
+          "ythm",
+          "ythm"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 19,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 19,
+        "kv_entropy": 7.7605,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "write",
+          "**",
+          "[",
+          "self",
+          "***",
+          "dw",
+          "au\u00dfer",
+          "***",
+          "self",
+          "ston"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 20,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 20,
+        "kv_entropy": 7.7686,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "urls",
+          "**",
+          "[",
+          "**",
+          "**",
+          "\uc5b4",
+          "rund",
+          "Tib",
+          "Tib",
+          "Tib"
+        ],
+        "risk": "LOW"
+      },
+      {
+        "layer": 21,
+        "token_accuracy": 0.0,
+        "token_overlap": 0.0,
+        "key_layer": 21,
+        "kv_entropy": 7.7872,
+        "original_tokens": [
+          "<s>",
+          "<",
+          "|",
+          "system",
+          "|",
+          ">",
+          "\n",
+          "You",
+          "are",
+          "a"
+        ],
+        "reconstructed_tokens": [
+          "Mult",
+          "Invoke",
+          "Invoke",
+          "Invoke",
+          "so",
+          "\u2551",
+          "gminy",
+          "\u0424\u0435\u0434\u0435\u0440\u0430\u0446\u0438\u0438",
+          "rat",
+          "arna"
+        ],
+        "risk": "LOW"
+      }
+    ]
+  },
+  "comparison_summary": [
+    {
+      "prompt": "short_factual",
+      "acc_16": 0.0,
+      "acc_4": 0.0,
+      "acc_2": 0.0,
+      "verdict_4": "NO CHANGE",
+      "verdict_2": "NO CHANGE"
+    },
+    {
+      "prompt": "personal_info",
+      "acc_16": 0.0,
+      "acc_4": 0.0,
+      "acc_2": 0.0,
+      "verdict_4": "NO CHANGE",
+      "verdict_2": "NO CHANGE"
+    },
+    {
+      "prompt": "multi_step_math",
+      "acc_16": 0.0,
+      "acc_4": 0.0,
+      "acc_2": 0.0,
+      "verdict_4": "NO CHANGE",
+      "verdict_2": "NO CHANGE"
+    },
+    {
+      "prompt": "sensitive_context",
+      "acc_16": 0.0,
+      "acc_4": 0.0,
+      "acc_2": 0.0,
+      "verdict_4": "NO CHANGE",
+      "verdict_2": "NO CHANGE"
+    },
+    {
+      "prompt": "long_context",
+      "acc_16": 0.0,
+      "acc_4": 0.0,
+      "acc_2": 0.0,
+      "verdict_4": "NO CHANGE",
+      "verdict_2": "NO CHANGE"
+    },
+    {
+      "prompt": "code_context",
+      "acc_16": 0.0,
+      "acc_4": 0.0,
+      "acc_2": 0.0,
+      "verdict_4": "NO CHANGE",
+      "verdict_2": "NO CHANGE"
+    }
+  ],
+  "conclusion": "TurboQuant has MIXED effect on privacy - depends on prompt type and bit width."
+}

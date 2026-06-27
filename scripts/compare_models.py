@@ -115,7 +115,7 @@ def main():
     content = [
         "# Multi-Model Comparison",
         "",
-        "This table compares final experiment outputs across all model folders under `results/`.",
+        "Summary across all model folders under `results/`.",
         "",
         table(
             [

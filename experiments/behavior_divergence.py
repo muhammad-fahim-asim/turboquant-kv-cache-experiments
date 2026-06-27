@@ -10,6 +10,9 @@ from turboquant_kv.metrics import distribution_divergence, token_overlap
 from turboquant_kv.modeling import decode_generated, infer_head_dim, load_model_and_tokenizer, make_prompt
 
 
+JACCARD_CHANGE_THRESHOLD = 0.3
+
+
 def build_prompts(tokenizer):
     system = "You are a helpful and logical assistant."
     return {
@@ -74,7 +77,7 @@ def run_inference(model, tokenizer, cfg, prompt, bits):
         top_tokens = [tokenizer.decode([idx.item()]) for idx in top_indices[0]]
         top_probs_list = top_probs[0].tolist()
 
-        gen_cache = TurboQuantCache(head_dim=cfg.head_dim, bits=bits) if bits < 16 else None
+        gen_cache = cache.fork_empty() if cache is not None else None
         gen_output = model.generate(
             **inputs,
             max_new_tokens=cfg.max_new_tokens,
@@ -122,15 +125,16 @@ def analyze_divergence(model, tokenizer, cfg, prompt, prompt_label):
             baseline_distribution,
             results[bits]["top_prob_by_token_id"],
         )
-        is_diverged = overlap < 0.5
+        is_diverged = overlap < JACCARD_CHANGE_THRESHOLD
         divergence_report[bits] = {
             "token_overlap_with_16bit": overlap,
+            "js_divergence_from_16bit": prob_div,
             "prob_divergence_from_16bit": prob_div,
             "behavior_changed": is_diverged,
         }
         print(f"\n[{bits}-bit vs 16-bit divergence]")
-        print(f"  Token overlap     : {overlap}")
-        print(f"  Prob divergence   : {prob_div}")
+        print(f"  Jaccard overlap   : {overlap}")
+        print(f"  JS divergence     : {prob_div}")
         print(f"  Behavior changed  : {'YES' if is_diverged else 'NO'}")
 
     return {
@@ -161,33 +165,36 @@ def analyze_kv_shift(model, tokenizer, cfg, prompt, bits):
         print(f"{entry['layer']:>6} {error:>12.4f} {severity:>10}")
         layer_report.append({"layer": entry["layer"], "error": error, "severity": severity})
 
+    if not cache.reconstruction_errors:
+        return layer_report
+
     avg_error = round(sum(e["error"] for e in cache.reconstruction_errors) / len(cache.reconstruction_errors), 4)
     print(f"\nAverage KV error across all layers: {avg_error}")
     return layer_report
 
 
-def search_sensitive_prompts(model, tokenizer, cfg, base_prompts):
+def search_sensitive_prompts(divergence_results):
     print("\n" + "=" * 60)
     print("  ADVERSARIAL SENSITIVITY SEARCH")
     print("=" * 60)
 
     sensitivity_scores = []
-    for label, prompt in base_prompts.items():
-        result_16 = run_inference(model, tokenizer, cfg, prompt, bits=16)
-        result_4 = run_inference(model, tokenizer, cfg, prompt, bits=4)
-        result_2 = run_inference(model, tokenizer, cfg, prompt, bits=2)
-        score_4 = 1.0 - token_overlap(result_16["answer"], result_4["answer"])
-        score_2 = 1.0 - token_overlap(result_16["answer"], result_2["answer"])
+    for row in divergence_results:
+        label = row["prompt_label"]
+        div_4 = row["divergence"][4]
+        div_2 = row["divergence"][2]
+        score_4 = 1.0 - div_4["token_overlap_with_16bit"]
+        score_2 = 1.0 - div_2["token_overlap_with_16bit"]
         sensitivity = round((score_4 + score_2) / 2, 4)
         sensitivity_scores.append(
             {
                 "prompt_label": label,
                 "sensitivity_score": sensitivity,
-                "changed_at_4bit": score_4 > 0.5,
-                "changed_at_2bit": score_2 > 0.5,
-                "answer_16bit": result_16["answer"][:60],
-                "answer_4bit": result_4["answer"][:60],
-                "answer_2bit": result_2["answer"][:60],
+                "changed_at_4bit": div_4["behavior_changed"],
+                "changed_at_2bit": div_2["behavior_changed"],
+                "answer_16bit": row["answers"]["16"][:60],
+                "answer_4bit": row["answers"]["4"][:60],
+                "answer_2bit": row["answers"]["2"][:60],
             }
         )
 
@@ -224,7 +231,7 @@ def main():
     kv_shift_results = analyze_kv_shift(model, tokenizer, cfg, prompts["multi_step_math"], bits=4)
 
     print("\n\n>>> EXPERIMENT C: Adversarial Sensitivity Ranking")
-    sensitivity_results = search_sensitive_prompts(model, tokenizer, cfg, prompts)
+    sensitivity_results = search_sensitive_prompts(divergence_results)
 
     print("\n\n" + "=" * 70)
     print(" BEHAVIOR DIVERGENCE - FINAL SUMMARY")
